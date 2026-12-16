@@ -47,6 +47,10 @@ export class App {
   protected readonly years = this.currentYear - FOUNDED;
   protected readonly today = toLocalIsoDate(new Date());
 
+  protected readonly email = 'mondalautomobilesupport@gmail.com';
+  /** Name and domain, so long addresses can wrap before the @ on small screens. */
+  protected readonly emailParts = this.email.split('@');
+
   protected readonly location = {
     mapsUrl: 'https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=22.5286064,88.3516073',
@@ -79,7 +83,7 @@ export class App {
     },
     {
       q: 'How do I book a car service?',
-      a: 'Fill in the appointment form on this page, which also opens WhatsApp with your details, or call Prabir Mondal on +91 91432 77059 or Arup Mondal on +91 62903 42589.',
+      a: 'Fill in the appointment form on this page, which also opens WhatsApp with your details, call Prabir Mondal on +91 91432 77059 or Arup Mondal on +91 62903 42589, or email mondalautomobilesupport@gmail.com.',
     },
     {
       q: 'What are your working hours?',

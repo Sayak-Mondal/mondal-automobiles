@@ -233,6 +233,10 @@
               <span><small>Call {{ c.name }}</small><strong>{{ c.display }}</strong></span>
             </a>
           }
+          <a class="contact-card" [href]="'mailto:' + email">
+            <span class="contact-icon"><app-icon name="mail" /></span>
+            <span><small>Email us</small><strong class="contact-email">{{ emailParts[0] }}<wbr>&#64;{{ emailParts[1] }}</strong></span>
+          </a>
           <div class="contact-card">
             <span class="contact-icon"><app-icon name="clock" /></span>
             <span><small>Working hours</small><strong>Mon–Sat · 8:30 AM – 7:00 PM</strong></span>
@@ -355,6 +359,7 @@
       @for (c of contacts; track c.tel) {
         <a [href]="'tel:' + c.tel"><small>{{ c.name }}</small>{{ c.display }}</a>
       }
+      <a [href]="'mailto:' + email"><small>Email</small>{{ email }}</a>
       <p>Mon–Sat · 8:30 AM – 7:00 PM</p>
       <a [href]="location.mapsUrl" target="_blank" rel="noopener"><small>54, Sarat Bose Rd, Bhowanipore, Kolkata 700025</small>View on Google Maps</a>
     </div>

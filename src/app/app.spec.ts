@@ -26,6 +26,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('a[href="tel:+919143277059"]')).toBeTruthy();
     expect(compiled.querySelector('a[href="tel:+916290342589"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href="mailto:mondalautomobilesupport@gmail.com"]')).toBeTruthy();
   });
 
   it('should show the workshop on a map with a directions link', () => {
