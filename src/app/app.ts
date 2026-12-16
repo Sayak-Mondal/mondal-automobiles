@@ -46,6 +46,11 @@ export class App {
   protected readonly years = this.currentYear - FOUNDED;
   protected readonly today = toLocalIsoDate(new Date());
 
+  protected readonly location = {
+    mapsUrl: 'https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6',
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=22.5286064,88.3516073',
+  };
+
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
   protected readonly sending = signal(false);

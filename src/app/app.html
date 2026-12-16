@@ -26,6 +26,7 @@
       <a href="#about" (click)="closeMenu()">Our Legacy</a>
       <a href="#services" (click)="closeMenu()">Services</a>
       <a href="#why-us" (click)="closeMenu()">Why Us</a>
+      <a href="#find-us" (click)="closeMenu()">Find Us</a>
       <a href="#contact" class="nav-cta" (click)="closeMenu()">Book a Service</a>
     </nav>
   </div>
@@ -267,6 +268,35 @@
       </form>
     </div>
   </section>
+
+  <!-- Find us -->
+  <section class="section find-us" id="find-us">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-tag">Visit the workshop</div>
+          <h2>Find us<br><em>in Kolkata.</em></h2>
+        </div>
+        <p>Drop by during working hours, or call ahead to book a slot for your car.</p>
+      </div>
+
+      <div class="map-wrap reveal">
+        <iframe title="Map showing the location of Mondal Automobiles"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1842.3!2d88.3516073!3d22.5286064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02770056649eb7%3A0xcb97705b9a0c4df!2sMondal%20Automobiles!5e0!3m2!1sen!2sin!4v1734400000000!5m2!1sen!2sin"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-card">
+          <span class="call-kicker">Our workshop</span>
+          <strong>Mondal Automobiles</strong>
+          <div class="map-line"><app-icon name="pin" /> 54, Sarat Bose Rd, Bakul Bagan, Bhowanipore, Kolkata 700025</div>
+          <div class="map-line"><app-icon name="clock" /> Mon–Sat · 8:30 AM – 7:00 PM</div>
+          <div class="map-actions">
+            <a class="btn btn-primary" [href]="location.directionsUrl" target="_blank" rel="noopener">Get directions <app-icon name="arrow" /></a>
+            <a class="btn btn-outline" [href]="location.mapsUrl" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -286,6 +316,7 @@
       <a href="#about">Our Legacy</a>
       <a href="#services">Services</a>
       <a href="#why-us">Why Us</a>
+      <a href="#find-us">Find Us</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="footer-contact">
@@ -294,6 +325,7 @@
         <a [href]="'tel:' + c.tel"><small>{{ c.name }}</small>{{ c.display }}</a>
       }
       <p>Mon–Sat · 8:30 AM – 7:00 PM</p>
+      <a [href]="location.mapsUrl" target="_blank" rel="noopener"><small>54, Sarat Bose Rd, Bhowanipore, Kolkata 700025</small>View on Google Maps</a>
     </div>
   </div>
   <div class="container footer-bottom">

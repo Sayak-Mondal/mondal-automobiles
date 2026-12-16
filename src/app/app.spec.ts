@@ -28,6 +28,16 @@ describe('App', () => {
     expect(compiled.querySelector('a[href="tel:+916290342589"]')).toBeTruthy();
   });
 
+  it('should show the workshop on a map with a directions link', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const map = compiled.querySelector('#find-us iframe') as HTMLIFrameElement;
+    expect(map.src).toContain('0x3a02770056649eb7');
+    expect(compiled.querySelector('a[href="https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href*="maps/dir/?api=1&destination=22.5286064,88.3516073"]')).toBeTruthy();
+  });
+
   it('should show the founder and founding year', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

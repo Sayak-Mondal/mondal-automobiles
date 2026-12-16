@@ -414,3 +414,24 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
 }
 .wa-btn:hover { background: #18834a; }
 .wa-btn app-icon { font-size: 16px; }
+
+/* ---------- Find us ---------- */
+.find-us { background: var(--cream); }
+.map-wrap { position: relative; overflow: hidden; border-radius: 28px; background: #e8e1d3; box-shadow: var(--shadow); }
+.map-wrap iframe { display: block; width: 100%; height: 480px; border: 0; }
+.map-card {
+  position: absolute; left: 28px; bottom: 28px; width: min(440px, calc(100% - 56px)); padding: 26px;
+  border-radius: 22px; background: var(--ink-2); color: #fff; box-shadow: var(--shadow);
+}
+.map-card strong { display: block; margin: 6px 0 14px; font: 600 24px var(--serif); }
+.map-line { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 13.5px; color: #c9d3d1; }
+.map-line app-icon { font-size: 17px; color: var(--gold); }
+.map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.map-actions .btn { min-height: 46px; padding: 0 18px; font-size: 13px; }
+.btn-outline { color: #fff; background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.btn-outline:hover { background: rgba(255, 255, 255, .1); }
+@media (max-width: 680px) {
+  .map-wrap iframe { height: 340px; }
+  .map-card { position: static; width: auto; border-radius: 0; box-shadow: none; }
+  .map-actions .btn { flex: 1 1 100%; }
+}
