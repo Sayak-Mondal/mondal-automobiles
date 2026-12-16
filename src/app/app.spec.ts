@@ -38,6 +38,19 @@ describe('App', () => {
     expect(compiled.querySelector('a[href*="maps/dir/?api=1&destination=22.5286064,88.3516073"]')).toBeTruthy();
   });
 
+  it('should show the FAQ and publish it as FAQPage structured data', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const questions = Array.from(compiled.querySelectorAll('#faq summary')).map((s) => s.textContent?.trim());
+    expect(questions).toContain('Where is Mondal Automobiles located?');
+
+    const schema = JSON.parse(document.getElementById('faq-schema')!.textContent!);
+    expect(schema['@type']).toBe('FAQPage');
+    expect(schema.mainEntity.map((q: { name: string }) => q.name)).toEqual(questions as string[]);
+    expect(compiled.textContent).toContain('Lansdowne');
+  });
+
   it('should show the founder and founding year', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

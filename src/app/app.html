@@ -38,12 +38,12 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy reveal">
-        <div class="eyebrow">Two generations · Since {{ founded }}</div>
+        <div class="eyebrow">Car service &amp; repair · Lansdowne, Kolkata</div>
         <h1>Care for every car.<br><em>Confidence for every road.</em></h1>
         <p class="hero-lead">
-          Founded by the late <strong>Gopinath Mondal</strong> in {{ founded }} and run today by his son
-          <strong>Prabir Mondal</strong>, we bring honest guidance and dependable workmanship to everyday
-          cars and cherished classics alike.
+          A family-run motor garage on Sarat Bose Road, Kolkata since {{ founded }}. Founded by the late
+          <strong>Gopinath Mondal</strong> and run today by his son <strong>Prabir Mondal</strong>, we bring
+          honest guidance and dependable workmanship to everyday cars and cherished classics alike.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Book a Service <app-icon name="arrow" /></a>
@@ -143,7 +143,7 @@
           <div class="section-tag">What we do</div>
           <h2>Complete car care,<br><em>under one roof.</em></h2>
         </div>
-        <p>Transparent assessments, skilled workmanship and services for modern vehicles as well as classic automobiles.</p>
+        <p>From a routine car service to AC repair, brakes, tyres and denting-painting: transparent assessments and skilled workmanship for modern and classic cars in Kolkata.</p>
       </div>
 
       <div class="service-grid">
@@ -194,6 +194,26 @@
             <blockquote>{{ t.quote }}</blockquote>
             <figcaption><span class="avatar">{{ t.initials }}</span>{{ t.name }}</figcaption>
           </figure>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container faq-grid">
+      <div class="reveal">
+        <div class="section-tag">Questions</div>
+        <h2>Car service in Kolkata,<br><em>answered.</em></h2>
+        <p class="faq-lead">Can't find what you need? Call {{ contacts[0].name }} on
+          <a [href]="'tel:' + contacts[0].tel">{{ contacts[0].display }}</a>.</p>
+      </div>
+      <div class="faq-list reveal" style="--d: .1s">
+        @for (item of faqs; track item.q; let first = $first) {
+          <details [open]="first">
+            <summary>{{ item.q }}</summary>
+            <p>{{ item.a }}</p>
+          </details>
         }
       </div>
     </div>
@@ -275,9 +295,10 @@
       <div class="section-heading reveal">
         <div>
           <div class="section-tag">Visit the workshop</div>
-          <h2>Find us<br><em>in Kolkata.</em></h2>
+          <h2>Car service near you<br><em>in Lansdowne, Kolkata.</em></h2>
         </div>
-        <p>Drop by during working hours, or call ahead to book a slot for your car.</p>
+        <p>We're at 54, Sarat Bose Road (formerly Lansdowne Road) in Bhowanipore, South Kolkata. Drop by during
+          working hours, or call ahead to book a slot for your car.</p>
       </div>
 
       <div class="map-wrap reveal">
@@ -295,6 +316,15 @@
           </div>
         </div>
       </div>
+
+      <div class="areas reveal">
+        <h3>Convenient for car owners in</h3>
+        <ul>
+          @for (area of areas; track area) {
+            <li><app-icon name="pin" />{{ area }}</li>
+          }
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -307,8 +337,8 @@
         <span class="brand-copy"><strong>MONDAL</strong><small>AUTOMOBILES · EST. {{ founded }}</small></span>
       </a>
       <p class="footer-about">
-        Reliable car care and genuine workmanship since {{ founded }}. Founded by the late Gopinath Mondal,
-        run today by his son Prabir Mondal.
+        Trusted car service and repair on Sarat Bose Road, Lansdowne, Kolkata since {{ founded }}. Founded by
+        the late Gopinath Mondal, run today by his son Prabir Mondal.
       </p>
     </div>
     <div class="footer-links">
@@ -317,6 +347,7 @@
       <a href="#services">Services</a>
       <a href="#why-us">Why Us</a>
       <a href="#find-us">Find Us</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="footer-contact">

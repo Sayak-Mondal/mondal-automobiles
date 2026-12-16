@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { Icon, IconName } from './icon';
 import { BookingRequest, deliverOnline, OnlineDelivery, whatsAppUrl } from './booking';
@@ -50,6 +51,41 @@ export class App {
     mapsUrl: 'https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=22.5286064,88.3516073',
   };
+
+  protected readonly areas = [
+    'Lansdowne', 'Bhowanipore', 'Bakul Bagan', 'Elgin Road', 'Hazra', 'Kalighat', 'Ballygunge', 'Minto Park',
+  ];
+
+  protected readonly faqs = [
+    {
+      q: 'Where is Mondal Automobiles located?',
+      a: 'We are at 54, Sarat Bose Road (formerly Lansdowne Road), Bakul Bagan, Bhowanipore, Kolkata 700025, a short drive from Lansdowne, Elgin Road, Hazra and Kalighat.',
+    },
+    {
+      q: 'What car services do you offer in Kolkata?',
+      a: 'General car service, engine oil change, brake service, wheel alignment, battery service, AC repair, tyre replacement, denting and painting, computerised diagnostic scans, emergency repairs, classic car care and pre-purchase inspections.',
+    },
+    {
+      q: 'How much does a car service cost?',
+      a: 'A general service starts from ₹1,499, an engine oil change from ₹1,799 and a brake service from ₹2,999. Prices depend on your car model, parts and condition, and we share the final quote after inspection.',
+    },
+    {
+      q: 'Why choose Mondal Automobiles for your car?',
+      a: `We are a family-run motor garage serving Kolkata since ${FOUNDED}: founded by the late Gopinath Mondal and run today by his son Prabir Mondal. We give honest advice, use quality parts and keep you updated before and during every repair.`,
+    },
+    {
+      q: 'Do you service classic and vintage cars?',
+      a: 'Yes. We offer period-sensitive maintenance and restoration for classic and vintage cars, alongside servicing for modern cars.',
+    },
+    {
+      q: 'How do I book a car service?',
+      a: 'Fill in the appointment form on this page, which also opens WhatsApp with your details, or call Prabir Mondal on +91 91432 77059 or Arup Mondal on +91 62903 42589.',
+    },
+    {
+      q: 'What are your working hours?',
+      a: 'Monday to Saturday, 8:30 AM to 7:00 PM.',
+    },
+  ];
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
@@ -107,6 +143,7 @@ export class App {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
+    this.addFaqSchema(inject(DOCUMENT));
 
     afterNextRender(() => {
       this.onScroll();
@@ -129,6 +166,24 @@ export class App {
       items.forEach((el) => observer.observe(el));
       destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  /** Publishes the FAQ as schema.org FAQPage data, built from the same text shown on the page. */
+  private addFaqSchema(doc: Document): void {
+    if (doc.getElementById('faq-schema')) return; // already in the prerendered HTML
+    const script = doc.createElement('script');
+    script.id = 'faq-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: this.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+    doc.head.appendChild(script);
   }
 
   protected onScroll(): void {
