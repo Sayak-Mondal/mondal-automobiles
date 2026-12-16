@@ -62,3 +62,9 @@ The key is meant to sit in website code; it can only send email to the address i
 
 Bookings appear in a **Bookings** tab, one row each, with a **Status** column the family can update.
 If you change the script later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+
+## Domain
+
+The site is served by GitHub Pages at <https://mondalautomobiles.com>, registered at Hostinger.
+DNS at Hostinger points `@` to GitHub Pages' A records (185.199.108–111.153) and `www` to `sayak-mondal.github.io`.
+The build uses a relative base href (`./`), so it also works at `https://sayak-mondal.github.io/mondal-automobiles/`.

@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base-href /mondal-automobiles/
+      - run: npm run build -- --base-href ./
       - uses: actions/configure-pages@v5
         with:
           enablement: true
