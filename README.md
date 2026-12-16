@@ -1,12 +1,12 @@
 # Mondal Automobiles
 
-A responsive Angular website for Mondal Automobiles, a legacy garage founded in 1978 and operated by Prabir Mondal.
+A responsive Angular website for Mondal Automobiles, a legacy garage founded in 1970 by the late Gopinath Mondal and run today by his son, Prabir Mondal.
 
 ## Included
 
 - Responsive premium garage homepage
-- Phone banner for Prabir Mondal: 9143277059
-- 1978 legacy and founder sections
+- Call links for Prabir Mondal (91432 77059) and his brother Arup Mondal (62903 42589)
+- 1970 legacy section with founder tribute and family timeline
 - 12 automobile services with approximate starting prices
 - Why-us, customer testimonial and appointment sections
 - Mobile navigation and accessible call links

@@ -14,6 +14,6 @@
 
 - Angular standalone application in the current workspace root.
 - Responsive, accessible garage website with legacy, services and booking content.
-- Prabir Mondal is featured as founder; contact number is 9143277059.
+- Founded in 1970 by the late Gopinath Mondal; his son Prabir Mondal (9143277059) runs the business. Arup Mondal, Prabir's brother, is the second contact (6290342589).
 - Service prices are clearly marked as indicative estimates.
 - Sample testimonials and workshop details should be replaced with verified business information before launch.
