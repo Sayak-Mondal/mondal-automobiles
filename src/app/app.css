@@ -402,3 +402,15 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
   .hero-stats div { padding: 0 12px; }
   .hero-stats span { font-size: 11px; }
 }
+
+/* ---------- Booking delivery ---------- */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-submit:disabled { opacity: .75; cursor: progress; transform: none; }
+.form-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.form-foot app-icon { font-size: 15px; color: #1f9d55; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 16px; border-radius: 999px;
+  background: #1f9d55; color: #fff !important; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .2s;
+}
+.wa-btn:hover { background: #18834a; }
+.wa-btn app-icon { font-size: 16px; }

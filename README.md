@@ -31,3 +31,34 @@ The compiled website is written to `dist/mondal-automobiles`.
 ## Content note
 
 Customer names, working details, review text and prices are sample content. Replace them with verified business information before public launch.
+
+## Booking requests
+
+When a customer presses **Request Appointment**, the request goes out on up to three channels at once.
+All three are configured in [`src/app/booking.config.ts`](src/app/booking.config.ts); an empty value switches a channel off.
+
+### 1. WhatsApp (on by default)
+
+WhatsApp opens on the customer's device with the booking already written out, addressed to
+`whatsappNumber` (Prabir Mondal, 91432 77059). The customer presses **Send**.
+To use another number, change `whatsappNumber` (country code + number, digits only, e.g. `916290342589`).
+
+### 2. Email (Web3Forms)
+
+1. Go to <https://web3forms.com>, enter the email address that should receive bookings, and click **Create Access Key**.
+2. Copy the access key from the email Web3Forms sends.
+3. Paste it into `web3formsAccessKey` in `booking.config.ts`.
+
+The key is meant to sit in website code; it can only send email to the address it was made for.
+
+### 3. Google Sheet
+
+1. Create a new Google Sheet (for example "Mondal Automobiles Bookings").
+2. In the sheet, open **Extensions → Apps Script**, delete the sample code, and paste in
+   [`docs/google-sheet-booking.gs`](docs/google-sheet-booking.gs). Save.
+3. Click **Deploy → New deployment**, choose type **Web app**, set
+   *Execute as*: **Me** and *Who has access*: **Anyone**, then **Deploy** and allow the permissions it asks for.
+4. Copy the **Web app URL** (it ends in `/exec`) into `googleSheetUrl` in `booking.config.ts`.
+
+Bookings appear in a **Bookings** tab, one row each, with a **Status** column the family can update.
+If you change the script later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.

@@ -223,23 +223,30 @@
         <h3 class="form-title">Request an appointment</h3>
         <p class="form-sub">Share a few details and pick a preferred date.</p>
 
-        @if (submittedName(); as name) {
+        @if (booking(); as b) {
           <div class="success-message" role="status">
             <app-icon name="check" />
             <div>
-              <strong>Thank you, {{ name }}!</strong>
-              <p>
-                To confirm your appointment, please call
-                <a [href]="'tel:' + contacts[0].tel">{{ contacts[0].name }} ({{ contacts[0].display }})</a> or
-                <a [href]="'tel:' + contacts[1].tel">{{ contacts[1].name }} ({{ contacts[1].display }})</a>.
-              </p>
+              <strong>Thank you, {{ b.firstName }}!</strong>
+              @if (b.delivery === 'delivered') {
+                <p>{{ contacts[0].name }} has received your request and will call you to confirm your appointment.
+                  WhatsApp has also opened with your details: press <b>Send</b> for a quicker reply.</p>
+              } @else {
+                <p>WhatsApp has opened with your details. Press <b>Send</b> so your request reaches
+                  {{ contacts[0].name }}, or call him on
+                  <a [href]="'tel:' + contacts[0].tel">{{ contacts[0].display }}</a>.</p>
+              }
+              <a class="wa-btn" [href]="b.whatsappUrl" target="_blank" rel="noopener"><app-icon name="chat" /> Open WhatsApp again</a>
             </div>
           </div>
         }
 
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="form-row">
           <label>Full name<input type="text" name="name" placeholder="Enter your name" autocomplete="name" required></label>
-          <label>Phone number<input type="tel" name="phone" placeholder="Enter mobile number" autocomplete="tel" required></label>
+          <label>Phone number<input type="tel" name="phone" placeholder="Enter mobile number" autocomplete="tel" required
+            pattern="[+]?[0-9][0-9 ]{8,14}" title="Enter a valid mobile number, e.g. 98765 43210"></label>
         </div>
         <label>Vehicle make &amp; model<input type="text" name="vehicle" placeholder="e.g. Maruti Swift 2021" required></label>
         <div class="form-row">
@@ -253,7 +260,10 @@
           </label>
           <label>Preferred date<input type="date" name="date" [min]="today"></label>
         </div>
-        <button type="submit" class="btn btn-primary form-submit">Request Appointment <app-icon name="arrow" /></button>
+        <button type="submit" class="btn btn-primary form-submit" [disabled]="sending()">
+          @if (sending()) { Sending… } @else { Request Appointment <app-icon name="arrow" /> }
+        </button>
+        <p class="form-foot"><app-icon name="chat" /> Opens WhatsApp with your details filled in. Just press Send.</p>
       </form>
     </div>
   </section>

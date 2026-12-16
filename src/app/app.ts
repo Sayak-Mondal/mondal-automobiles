@@ -1,5 +1,13 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { Icon, IconName } from './icon';
+import { BookingRequest, deliverOnline, OnlineDelivery, whatsAppUrl } from './booking';
+import { BOOKING_CONFIG } from './booking.config';
+
+interface BookingResult {
+  firstName: string;
+  whatsappUrl: string;
+  delivery: OnlineDelivery;
+}
 
 interface Service {
   icon: IconName;
@@ -40,7 +48,8 @@ export class App {
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
-  protected readonly submittedName = signal<string | null>(null);
+  protected readonly sending = signal(false);
+  protected readonly booking = signal<BookingResult | null>(null);
 
   protected readonly contacts: Contact[] = [
     {
@@ -129,11 +138,33 @@ export class App {
     this.menuOpen.set(false);
   }
 
-  protected submitBooking(event: SubmitEvent): void {
+  protected async submitBooking(event: SubmitEvent): Promise<void> {
     event.preventDefault();
+    if (this.sending()) return;
+
     const form = event.target as HTMLFormElement;
-    const fullName = String(new FormData(form).get('name') ?? '').trim();
-    this.submittedName.set(fullName.split(/\s+/)[0] || 'there');
+    const data = new FormData(form);
+    if (data.get('botcheck')) return; // honeypot ticked: a spam bot, not a customer
+
+    const field = (key: string) => String(data.get(key) ?? '').trim();
+    const request: BookingRequest = {
+      name: field('name'),
+      phone: field('phone'),
+      vehicle: field('vehicle'),
+      service: field('service'),
+      date: field('date'),
+    };
+    const url = whatsAppUrl(BOOKING_CONFIG.whatsappNumber, request);
+
+    // Open WhatsApp first, while the click still counts as a user action, so it isn't blocked as a pop-up.
+    window.open(url, '_blank', 'noopener');
+
+    this.sending.set(true);
+    this.booking.set(null);
+    const delivery = await deliverOnline(request, BOOKING_CONFIG);
+    this.sending.set(false);
+
+    this.booking.set({ firstName: request.name.split(/\s+/)[0] || 'there', whatsappUrl: url, delivery });
     form.reset();
   }
 }
