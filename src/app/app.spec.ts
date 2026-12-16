@@ -43,6 +43,8 @@ describe('App booking form', () => {
   });
 
   it('opens WhatsApp with the booking and shows a confirmation', async () => {
+    const fetchSpy = spyOn(window, 'fetch').and.callFake(async () =>
+      new Response(JSON.stringify({ success: true }), { status: 200 }));
     const openSpy = spyOn(window, 'open');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -54,10 +56,14 @@ describe('App booking form', () => {
     (form.querySelector('[name=service]') as HTMLSelectElement).value = 'Diagnostic Scan';
 
     form.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
-    await fixture.whenStable();
-    fixture.detectChanges();
+    // Wait for the async send to finish and the confirmation to render.
+    for (let i = 0; i < 50 && !el.querySelector('.success-message'); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      fixture.detectChanges();
+    }
 
     expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalled();
     const url = String(openSpy.calls.mostRecent().args[0]);
     expect(url).toContain('https://wa.me/919143277059');
     expect(decodeURIComponent(url)).toContain('Maruti Swift 2021');
@@ -67,6 +73,7 @@ describe('App booking form', () => {
   });
 
   it('ignores submissions that tick the hidden spam trap', async () => {
+    const fetchSpy = spyOn(window, 'fetch');
     const openSpy = spyOn(window, 'open');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -75,5 +82,6 @@ describe('App booking form', () => {
     form.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
     await fixture.whenStable();
     expect(openSpy).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

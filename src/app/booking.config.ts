@@ -8,7 +8,7 @@ export const BOOKING_CONFIG = {
   whatsappNumber: '919143277059',
 
   /** Web3Forms access key (free, from https://web3forms.com). Requests are emailed to the address it was created for. */
-  web3formsAccessKey: '',
+  web3formsAccessKey: 'a0f2d52b-cbe7-4982-9506-edf163c55d08',
 
   /** URL of the Google Apps Script web app that appends rows to the bookings sheet (docs/google-sheet-booking.gs). */
   googleSheetUrl: '',
