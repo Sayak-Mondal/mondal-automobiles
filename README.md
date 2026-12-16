@@ -67,4 +67,5 @@ If you change the script later, use **Deploy → Manage deployments → Edit →
 
 The site is served by GitHub Pages at <https://mondalautomobiles.com>, registered at Hostinger.
 DNS at Hostinger points `@` to GitHub Pages' A records (185.199.108–111.153) and `www` to `sayak-mondal.github.io`.
-The build uses a relative base href (`./`), so it also works at `https://sayak-mondal.github.io/mondal-automobiles/`.
+The site is built for the domain root (base href `/`). The custom domain is set in the repo's
+Settings → Pages, so `sayak-mondal.github.io/mondal-automobiles/` redirects to <https://mondalautomobiles.com>.
