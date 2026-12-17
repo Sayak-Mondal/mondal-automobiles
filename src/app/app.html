@@ -27,7 +27,7 @@
       <a href="#services" (click)="closeMenu()">Services</a>
       <a href="#why-us" (click)="closeMenu()">Why Us</a>
       <a href="#find-us" (click)="closeMenu()">Find Us</a>
-      <a href="#contact" class="nav-cta" (click)="closeMenu()">Book a Service</a>
+      <a href="#book" class="nav-cta" (click)="closeMenu()">Book a Service</a>
     </nav>
   </div>
 </header>
@@ -46,12 +46,12 @@
           honest guidance and dependable workmanship to everyday cars and cherished classics alike.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Book a Service <app-icon name="arrow" /></a>
+          <a href="#book" class="btn btn-primary">Book a Service <app-icon name="arrow" /></a>
           <a href="#services" class="btn btn-ghost">Services &amp; prices</a>
         </div>
         <div class="hero-stats">
           <div><strong>{{ years }}+</strong><span>Years of service</span></div>
-          <div><strong>2</strong><span>Generations of family</span></div>
+          <div><strong>3</strong><span>Generations of family</span></div>
           <div><strong>{{ services.length }}</strong><span>Services under one roof</span></div>
         </div>
       </div>
@@ -154,12 +154,11 @@
           </article>
         }
       </div>
-      <figure class="family-photo reveal">
-        <img src="images/mondal-family.jpg" srcset="images/mondal-family-800.jpg 800w, images/mondal-family.jpg 1250w"
-          sizes="(max-width: 880px) calc(100vw - 40px), 820px" width="1250" height="870" loading="lazy"
-          alt="The Mondal family together, dressed in traditional Bengali clothes">
-        <figcaption>The Mondal family</figcaption>
-      </figure>
+      <div class="family-photo-cta reveal">
+        <button type="button" class="btn btn-family-photo" aria-haspopup="dialog" (click)="openFamilyPhoto($event)">
+          <app-icon name="photo" /> View family photo
+        </button>
+      </div>
     </div>
   </section>
 
@@ -253,7 +252,7 @@
         </div>
       </div>
 
-      <form class="booking-form reveal" style="--d: .1s" (submit)="submitBooking($event)">
+      <form id="book" class="booking-form reveal" style="--d: .1s" (submit)="submitBooking($event)">
         <h3 class="form-title">Request an appointment</h3>
         <p class="form-sub">Share a few details about your car and the service you need.</p>
 
@@ -381,3 +380,15 @@
     <a [href]="'tel:' + c.tel"><app-icon name="phone" /> Call {{ c.first }}</a>
   }
 </div>
+
+@if (familyPhotoOpen()) {
+  <div class="photo-dialog" role="dialog" aria-modal="true" aria-label="The Mondal family photo" (click)="closeFamilyPhoto()">
+    <figure (click)="$event.stopPropagation()">
+      <img src="images/mondal-family.jpg" srcset="images/mondal-family-800.jpg 800w, images/mondal-family.jpg 980w"
+        sizes="(max-width: 1012px) calc(100vw - 32px), 980px" width="980" height="864"
+        alt="The Mondal family together, dressed in traditional Bengali clothes">
+      <figcaption>The Mondal family</figcaption>
+    </figure>
+    <button type="button" class="photo-dialog-close" aria-label="Close photo" (click)="closeFamilyPhoto()"><app-icon name="close" /></button>
+  </div>
+}

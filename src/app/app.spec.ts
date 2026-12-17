@@ -68,14 +68,39 @@ describe('App', () => {
     expect(compiled.querySelector('.testimonials, blockquote')).toBeNull();
   });
 
-  it('should name all three sons and show the family photo', () => {
+  it('should name all three sons and load the family photo only when asked', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const family = (fixture.nativeElement as HTMLElement).querySelector('#family')!;
-    expect(family.querySelector('.family-lead')?.textContent).toContain('Prabir, Arup and Bishwanath Mondal');
-    const photo = family.querySelector<HTMLImageElement>('.family-photo img');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('#family .family-lead')?.textContent).toContain('Prabir, Arup and Bishwanath Mondal');
+    expect(page.querySelector('img[src*="mondal-family"]')).toBeNull();
+
+    page.querySelector<HTMLButtonElement>('.btn-family-photo')!.click();
+    fixture.detectChanges();
+    const photo = page.querySelector<HTMLImageElement>('.photo-dialog img');
     expect(photo?.getAttribute('src')).toBe('images/mondal-family.jpg');
     expect(photo?.alt).toContain('Mondal family');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(page.querySelector('.photo-dialog')).toBeNull();
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('should send every Book a Service button straight to the booking form', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const bookLinks = Array.from(page.querySelectorAll('a')).filter(a => a.textContent?.includes('Book a Service'));
+    expect(bookLinks.length).toBeGreaterThanOrEqual(2);
+    bookLinks.forEach(a => expect(a.getAttribute('href')).toBe('#book'));
+    expect(page.querySelector('form#book.booking-form')).toBeTruthy();
+  });
+
+  it('should show three generations of family', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.hero-stats')?.textContent).toContain('3Generations of family');
   });
 
   it('should show the founder and founding year', () => {
