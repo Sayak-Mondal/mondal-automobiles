@@ -144,11 +144,11 @@
       <div class="family-grid reveal">
         @for (c of contacts; track c.tel) {
           <article class="person">
-            <img [src]="c.portrait" width="720" height="900" loading="lazy"
+            <img [src]="c.portrait" width="300" height="375" loading="lazy"
               [alt]="'Portrait of ' + c.name + ', proprietor of Mondal Automobiles'">
             <div class="person-body">
               <h3>{{ c.name }}</h3>
-              <p>Proprietor · Son of the late Gopinath Mondal</p>
+              <p>Proprietor<br>Son of the late Gopinath Mondal</p>
               <a class="btn btn-primary" [href]="'tel:' + c.tel"><app-icon name="phone" /> {{ c.display }}</a>
             </div>
           </article>

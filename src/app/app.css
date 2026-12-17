@@ -442,15 +442,21 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
 .contact-card > span:last-child { min-width: 0; }
 .footer-contact a { overflow-wrap: anywhere; }
 
-/* ---------- Proprietors ---------- */
-.family { background: #fff; }
-.family-lead { max-width: 640px; margin: -28px auto 48px; font-size: 16px; line-height: 1.75; text-align: center; color: var(--muted); }
-.family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 32px; }
-.person { overflow: hidden; border-radius: 24px; background: var(--cream); box-shadow: var(--shadow); transition: transform .3s; }
-.person:hover { transform: translateY(-6px); }
-.person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.person-body { padding: 22px 24px 26px; text-align: center; }
-.person h3 { font: 600 24px var(--serif); }
-.person p { margin: 6px 0 18px; font-size: 13.5px; color: var(--muted); }
-.person .btn { min-height: 48px; padding: 0 22px; font-size: 14px; }
-@media (max-width: 680px) { .family-grid { grid-template-columns: minmax(0, 360px); } }
+/* ---------- Proprietors (compact) ---------- */
+.section.family { padding: 80px 0; background: #fff; }
+.family .section-heading { margin-bottom: 14px; }
+.family h2 { font-size: clamp(28px, 3vw, 38px); }
+.family-lead { max-width: 560px; margin: 0 auto 32px; font-size: 15px; line-height: 1.7; text-align: center; color: var(--muted); }
+.family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; gap: 20px; }
+.person {
+  display: flex; align-items: center; gap: 18px; padding: 14px; border-radius: 20px;
+  background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, transform .3s;
+}
+.person:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line), 0 18px 36px -22px rgba(12, 23, 25, .45); }
+.person img { flex: none; display: block; width: 104px; height: 130px; border-radius: 14px; object-fit: cover; }
+.person-body { min-width: 0; }
+.person h3 { font: 600 20px var(--serif); }
+.person p { margin: 4px 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.person .btn { min-height: 40px; padding: 0 16px; gap: 8px; font-size: 13px; }
+@media (max-width: 860px) { .family-grid { grid-template-columns: minmax(0, 420px); } }
+@media (max-width: 680px) { .section.family { padding: 64px 0; } }
