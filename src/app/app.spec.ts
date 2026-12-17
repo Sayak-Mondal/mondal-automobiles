@@ -83,7 +83,7 @@ describe('App', () => {
     const bookLinks = Array.from(page.querySelectorAll('a')).filter(a => a.textContent?.includes('Book a Service'));
     expect(bookLinks.length).toBeGreaterThanOrEqual(2);
     bookLinks.forEach(a => expect(a.getAttribute('href')).toBe('#book'));
-    expect(page.querySelector('form#book.booking-form')).toBeTruthy();
+    expect(page.querySelector('#book.booking-form form')).toBeTruthy();
   });
 
   it('should show three generations of family', () => {
@@ -106,46 +106,99 @@ describe('App booking form', () => {
     await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
   });
 
-  it('opens WhatsApp with the booking and shows a confirmation', async () => {
-    const fetchSpy = spyOn(window, 'fetch').and.callFake(async () =>
-      new Response(JSON.stringify({ success: true }), { status: 200 }));
-    const openSpy = spyOn(window, 'open');
+  function setup() {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    const form = el.querySelector('form.booking-form') as HTMLFormElement;
-    (form.querySelector('[name=name]') as HTMLInputElement).value = 'Sayak Mondal';
-    (form.querySelector('[name=phone]') as HTMLInputElement).value = '98765 43210';
-    (form.querySelector('[name=vehicle]') as HTMLInputElement).value = 'Maruti Swift 2021';
-    (form.querySelector('[name=service]') as HTMLSelectElement).value = 'Diagnostic Scan';
+    const form = () => el.querySelector('#book form') as HTMLFormElement;
+    const fill = (values: Record<string, string>) => {
+      for (const [name, value] of Object.entries(values)) {
+        (form().querySelector(`[name=${name}]`) as HTMLInputElement | HTMLSelectElement).value = value;
+      }
+    };
+    const submit = () => form().dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
+    /** Lets the async send finish and re-renders until the selector appears. */
+    const waitFor = async (selector: string) => {
+      for (let i = 0; i < 50 && !el.querySelector(selector); i++) {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        fixture.detectChanges();
+      }
+    };
+    return { fixture, el, form, fill, submit, waitFor };
+  }
 
-    form.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
-    // Wait for the async send to finish and the confirmation to render.
-    for (let i = 0; i < 50 && !el.querySelector('.success-message'); i++) {
-      await new Promise((resolve) => setTimeout(resolve, 10));
-      fixture.detectChanges();
+  const complete = { name: 'Sayak Mondal', phone: '98765 43210', vehicle: 'Maruti Swift 2021', service: 'Diagnostic Scan' };
+
+  it('sends the request without leaving the page and shows a confirmation', async () => {
+    const fetchSpy = spyOn(window, 'fetch').and.callFake(async () =>
+      new Response(JSON.stringify({ ok: true, ref: 'MA-TEST22' }), { status: 201 }));
+    const openSpy = spyOn(window, 'open');
+    const { el, fill, submit, waitFor, fixture } = setup();
+    fill(complete);
+    submit();
+    await waitFor('.booking-done');
+
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(el.querySelector('#book form')).toBeNull();
+    const done = el.querySelector('.booking-done')?.textContent ?? '';
+    for (const part of ['Request received', 'Thank you, Sayak.', '98765 43210', 'MA-TEST22', 'Diagnostic Scan', 'Maruti Swift 2021']) {
+      expect(done).toContain(part);
     }
+    expect(el.textContent).not.toContain('WhatsApp');
 
-    expect(openSpy).toHaveBeenCalledTimes(1);
-    expect(fetchSpy).toHaveBeenCalled();
-    const url = String(openSpy.calls.mostRecent().args[0]);
-    expect(url).toContain('https://wa.me/919143277059');
-    expect(decodeURIComponent(url)).toContain('Maruti Swift 2021');
-    const message = el.querySelector('.success-message')?.textContent ?? '';
-    expect(message).toContain('Thank you, Sayak!');
-    expect(message).toContain('Prabir Mondal');
+    // "Book another service" brings back an empty form.
+    (el.querySelector('.booking-done .btn-soft') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect((el.querySelector('#book [name=name]') as HTMLInputElement).value).toBe('');
+  });
+
+  it('shows a message under each field that needs fixing and sends nothing', () => {
+    const fetchSpy = spyOn(window, 'fetch');
+    const { el, fixture, fill, submit } = setup();
+    fill({ phone: '123' });
+    submit();
+    fixture.detectChanges();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    const messages = Array.from(el.querySelectorAll('.field-error')).map((e) => e.textContent?.trim());
+    expect(messages).toEqual([
+      'Please enter your name.',
+      'Please enter a valid mobile number, e.g. 98765 43210.',
+      "Please tell us your car's make and model.",
+      'Please choose a service.',
+    ]);
+    expect(document.activeElement?.getAttribute('name')).toBe('name');
+    expect(el.querySelector('[name=name]')?.getAttribute('aria-invalid')).toBe('true');
+
+    // Typing in a field clears its message.
+    const name = el.querySelector('[name=name]') as HTMLInputElement;
+    name.value = 'Sayak';
+    name.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.field-error').length).toBe(3);
+  });
+
+  it('keeps the details and offers a retry when the request cannot be sent', async () => {
+    spyOn(window, 'fetch').and.rejectWith(new TypeError('offline'));
+    const { el, fill, submit, waitFor } = setup();
+    fill(complete);
+    submit();
+    await waitFor('.form-alert');
+
+    expect(el.querySelector('.form-alert')?.textContent).toContain("didn't go through");
+    expect(el.querySelector('.booking-done')).toBeNull();
+    expect((el.querySelector('#book [name=name]') as HTMLInputElement).value).toBe('Sayak Mondal');
+    expect((el.querySelector('#book button[type=submit]') as HTMLButtonElement).disabled).toBeFalse();
   });
 
   it('ignores submissions that tick the hidden spam trap', async () => {
     const fetchSpy = spyOn(window, 'fetch');
-    const openSpy = spyOn(window, 'open');
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const form = (fixture.nativeElement as HTMLElement).querySelector('form.booking-form') as HTMLFormElement;
-    (form.querySelector('[name=botcheck]') as HTMLInputElement).checked = true;
-    form.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
+    const { form, fixture, fill, submit } = setup();
+    fill(complete);
+    (form().querySelector('[name=botcheck]') as HTMLInputElement).checked = true;
+    submit();
     await fixture.whenStable();
-    expect(openSpy).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

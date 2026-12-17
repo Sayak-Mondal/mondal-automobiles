@@ -1,13 +1,14 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, Injector, signal } from '@angular/core';
 import { Icon, IconName } from './icon';
-import { BookingRequest, deliverOnline, OnlineDelivery, whatsAppUrl } from './booking';
+import { BookingErrors, BookingField, BookingRequest, deliverOnline, validateBooking } from './booking';
 import { BOOKING_CONFIG } from './booking.config';
 
-interface BookingResult {
+/** What the customer sees once their request has been received. */
+interface BookingResult extends BookingRequest {
   firstName: string;
-  whatsappUrl: string;
-  delivery: OnlineDelivery;
+  /** Backend booking reference; missing when the request went by email instead. */
+  ref?: string;
 }
 
 interface Service {
@@ -78,7 +79,7 @@ export class App {
     },
     {
       q: 'How do I book a car service?',
-      a: 'Fill in the appointment form on this page, which also opens WhatsApp with your details, call Prabir Mondal on +91 91432 77059 or Arup Mondal on +91 62903 42589, or email mondalautomobilesupport@gmail.com.',
+      a: 'Fill in the appointment form on this page and we will call you back to confirm a time, call Prabir Mondal on +91 91432 77059 or Arup Mondal on +91 62903 42589, or email mondalautomobilesupport@gmail.com.',
     },
     {
       q: 'What are your working hours?',
@@ -90,6 +91,11 @@ export class App {
   protected readonly scrolled = signal(false);
   protected readonly sending = signal(false);
   protected readonly booking = signal<BookingResult | null>(null);
+  /** Set when a request could not be sent; the customer's details stay in the form so they can try again. */
+  protected readonly sendFailed = signal(false);
+  protected readonly errors = signal<BookingErrors>({});
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly injector = inject(Injector);
 
   protected readonly contacts: Contact[] = [
     {
@@ -138,7 +144,7 @@ export class App {
 
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host = this.host;
     const destroyRef = inject(DestroyRef);
     this.addFaqSchema(inject(DOCUMENT));
 
@@ -203,24 +209,60 @@ export class App {
     const data = new FormData(form);
     if (data.get('botcheck')) return; // honeypot ticked: a spam bot, not a customer
 
-    const field = (key: string) => String(data.get(key) ?? '').trim();
+    const field = (key: BookingField) => String(data.get(key) ?? '').trim();
     const request: BookingRequest = {
       name: field('name'),
       phone: field('phone'),
       vehicle: field('vehicle'),
       service: field('service'),
     };
-    const url = whatsAppUrl(BOOKING_CONFIG.whatsappNumber, request);
 
-    // Open WhatsApp first, while the click still counts as a user action, so it isn't blocked as a pop-up.
-    window.open(url, '_blank', 'noopener');
+    const errors = validateBooking(request);
+    this.errors.set(errors);
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
 
     this.sending.set(true);
-    this.booking.set(null);
-    const delivery = await deliverOnline(request, BOOKING_CONFIG);
+    this.sendFailed.set(false);
+    const result = await deliverOnline(request, BOOKING_CONFIG);
     this.sending.set(false);
 
-    this.booking.set({ firstName: request.name.split(/\s+/)[0] || 'there', whatsappUrl: url, delivery });
-    form.reset();
+    if (result.status !== 'delivered') {
+      this.sendFailed.set(true);
+      // Keep the message clear of the phone call bar at the bottom of the screen.
+      this.afterRender(() => this.host.querySelector('.form-alert')?.scrollIntoView({ block: 'center' }));
+      return;
+    }
+    this.booking.set({ ...request, firstName: request.name.split(/\s+/)[0], ref: result.ref });
+    this.afterRender(() => {
+      // The confirmation replaces the form: bring it into view (on phones the form is taller than the screen)
+      // and move focus to it so screen readers announce it.
+      const card = this.host.querySelector<HTMLElement>('#book');
+      if (card && card.getBoundingClientRect().top < 80) card.scrollIntoView({ block: 'start' });
+      this.host.querySelector<HTMLElement>('.booking-done-title')?.focus({ preventScroll: true });
+    });
+  }
+
+  /** Clears a field's error as soon as the customer starts correcting it. */
+  protected clearError(field: BookingField): void {
+    if (!this.errors()[field]) return;
+    this.errors.update((errors) => {
+      const next = { ...errors };
+      delete next[field];
+      return next;
+    });
+  }
+
+  protected bookAnother(): void {
+    this.booking.set(null);
+    this.errors.set({});
+    this.afterRender(() => this.host.querySelector<HTMLElement>('#book [name="name"]')?.focus());
+  }
+
+  private afterRender(fn: () => void): void {
+    afterNextRender(fn, { injector: this.injector });
   }
 }

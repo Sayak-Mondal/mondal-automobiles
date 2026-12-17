@@ -4,9 +4,6 @@
  * Setup steps for each one are in README.md under "Booking requests".
  */
 export const BOOKING_CONFIG = {
-  /** WhatsApp number that receives the pre-filled booking message: country code + number, digits only. */
-  whatsappNumber: '919143277059',
-
   /**
    * The Mondal Automobiles backend (api/ folder). When set, requests are saved there and appear in the
    * admin website; email and the Google Sheet are then used only if the backend cannot be reached.

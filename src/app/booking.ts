@@ -7,25 +7,39 @@ export interface BookingRequest {
   service: string;
 }
 
-/** Outcome of the email and Google Sheet channels together. */
+export type BookingField = keyof BookingRequest;
+export type BookingErrors = Partial<Record<BookingField, string>>;
+
+/** Outcome of sending a request: the backend, or failing that email and the Google Sheet. */
 export type OnlineDelivery = 'delivered' | 'failed' | 'not-configured';
+
+export interface DeliveryResult {
+  status: OnlineDelivery;
+  /** Booking reference from the backend, e.g. MA-7KQ2XD. Missing when the request went by email instead. */
+  ref?: string;
+}
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const TIMEOUT_MS = 15000;
 
-export function whatsAppMessage(request: BookingRequest): string {
-  return [
-    "Hello Mondal Automobiles, I'd like to book a service.",
-    '',
-    `Name: ${request.name}`,
-    `Phone: ${request.phone}`,
-    `Vehicle: ${request.vehicle}`,
-    `Service: ${request.service}`,
-  ].join('\n');
-}
-
-export function whatsAppUrl(number: string, request: BookingRequest): string {
-  return `https://wa.me/${number}?text=${encodeURIComponent(whatsAppMessage(request))}`;
+/**
+ * Checks a request before it is sent, with the same rules the backend applies.
+ * Returns a friendly message per problem field, in the order the fields appear on the form.
+ */
+export function validateBooking(request: BookingRequest): BookingErrors {
+  const errors: BookingErrors = {};
+  if (request.name.length < 2) {
+    errors.name = request.name ? 'Please enter your full name.' : 'Please enter your name.';
+  }
+  const phone = request.phone.replace(/[\s()-]/g, '');
+  if (!phone) {
+    errors.phone = 'Please enter your mobile number.';
+  } else if (!/^\+?\d{10,15}$/.test(phone)) {
+    errors.phone = 'Please enter a valid mobile number, e.g. 98765 43210.';
+  }
+  if (!request.vehicle) errors.vehicle = "Please tell us your car's make and model.";
+  if (!request.service) errors.service = 'Please choose a service.';
+  return errors;
 }
 
 /** Emails the request through Web3Forms. Resolves to true only when Web3Forms confirms it. */
@@ -74,8 +88,11 @@ export async function sendToSheet(request: BookingRequest, scriptUrl: string): P
   }
 }
 
-/** Saves the request in the Mondal Automobiles backend. Resolves to true only when the backend confirms it. */
-export async function sendToApi(request: BookingRequest, apiUrl: string): Promise<boolean> {
+/**
+ * Saves the request in the Mondal Automobiles backend.
+ * Resolves once it is saved, with the booking reference if the backend sent one; resolves to null if it was not saved.
+ */
+export async function sendToApi(request: BookingRequest, apiUrl: string): Promise<{ ref?: string } | null> {
   try {
     const response = await fetch(`${apiUrl.replace(/\/$/, '')}/v1/bookings`, {
       method: 'POST',
@@ -84,22 +101,27 @@ export async function sendToApi(request: BookingRequest, apiUrl: string): Promis
       keepalive: true,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    return response.ok;
+    if (!response.ok) return null;
+    const body = (await response.json().catch(() => ({}))) as { ref?: unknown };
+    return typeof body.ref === 'string' ? { ref: body.ref } : {};
   } catch {
-    return false;
+    return null;
   }
 }
 
 /**
- * Delivers the request online. The backend comes first; if it is not set up or cannot be reached,
+ * Delivers the request. The backend comes first; if it is not set up or cannot be reached,
  * the request goes to every other configured channel (email, Google Sheet) in parallel.
  */
-export async function deliverOnline(request: BookingRequest, config: BookingConfig): Promise<OnlineDelivery> {
-  if (config.apiUrl && (await sendToApi(request, config.apiUrl))) return 'delivered';
+export async function deliverOnline(request: BookingRequest, config: BookingConfig): Promise<DeliveryResult> {
+  if (config.apiUrl) {
+    const saved = await sendToApi(request, config.apiUrl);
+    if (saved) return { status: 'delivered', ...saved };
+  }
   const jobs: Promise<boolean>[] = [];
   if (config.web3formsAccessKey) jobs.push(sendEmail(request, config.web3formsAccessKey));
   if (config.googleSheetUrl) jobs.push(sendToSheet(request, config.googleSheetUrl));
-  if (jobs.length === 0) return 'not-configured';
+  if (jobs.length === 0) return { status: 'not-configured' };
   const results = await Promise.all(jobs);
-  return results.some(Boolean) ? 'delivered' : 'failed';
+  return { status: results.some(Boolean) ? 'delivered' : 'failed' };
 }

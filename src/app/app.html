@@ -247,49 +247,77 @@
         </div>
       </div>
 
-      <form id="book" class="booking-form reveal" style="--d: .1s" (submit)="submitBooking($event)">
-        <h3 class="form-title">Request an appointment</h3>
-        <p class="form-sub">Share a few details about your car and the service you need.</p>
-
+      <div id="book" class="booking-form reveal" style="--d: .1s">
         @if (booking(); as b) {
-          <div class="success-message" role="status">
-            <app-icon name="check" />
-            <div>
-              <strong>Thank you, {{ b.firstName }}!</strong>
-              @if (b.delivery === 'delivered') {
-                <p>{{ contacts[0].name }} has received your request and will call you to confirm your appointment.
-                  WhatsApp has also opened with your details: press <b>Send</b> for a quicker reply.</p>
-              } @else {
-                <p>WhatsApp has opened with your details. Press <b>Send</b> so your request reaches
-                  {{ contacts[0].name }}, or call him on
-                  <a [href]="'tel:' + contacts[0].tel">{{ contacts[0].display }}</a>.</p>
-              }
-              <a class="wa-btn" [href]="b.whatsappUrl" target="_blank" rel="noopener"><app-icon name="chat" /> Open WhatsApp again</a>
+          <div class="booking-done">
+            <span class="done-icon"><app-icon name="check" /></span>
+            <h3 class="form-title booking-done-title" tabindex="-1">Request received</h3>
+            <p class="done-lead">Thank you, {{ b.firstName }}. We'll call you on <strong>{{ b.phone }}</strong> to confirm a time that suits you.</p>
+            @if (b.ref) {
+              <p class="done-ref">Reference <strong>{{ b.ref }}</strong></p>
+            }
+            <dl class="done-summary">
+              <div><dt>Service</dt><dd>{{ b.service }}</dd></div>
+              <div><dt>Vehicle</dt><dd>{{ b.vehicle }}</dd></div>
+            </dl>
+            <p class="done-note">Need it sooner? Call us, <span>Monday to Saturday,</span>&ngsp;<span>8:30 AM – 7:00 PM.</span></p>
+            <div class="done-actions">
+              <a class="btn btn-primary" [href]="'tel:' + contacts[0].tel"><app-icon name="phone" /> Call {{ contacts[0].first }}</a>
+              <button type="button" class="btn btn-soft" (click)="bookAnother()">Book another service</button>
             </div>
           </div>
-        }
+        } @else {
+          <form novalidate (submit)="submitBooking($event)">
+            <h3 class="form-title">Request an appointment</h3>
+            <p class="form-sub">Share a few details and we'll call you back to confirm a time.</p>
 
-        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <div class="form-row">
-          <label>Full name<input type="text" name="name" placeholder="Enter your name" autocomplete="name" required></label>
-          <label>Phone number<input type="tel" name="phone" placeholder="Enter mobile number" autocomplete="tel" required
-            pattern="[+]?[0-9][0-9 ]{8,14}" title="Enter a valid mobile number, e.g. 98765 43210"></label>
-        </div>
-        <label>Vehicle make &amp; model<input type="text" name="vehicle" placeholder="e.g. Maruti Swift 2021" required></label>
-        <label>Service required
-          <select name="service" required>
-            <option value="">Select a service</option>
-            @for (service of services; track service.name) {
-              <option>{{ service.name }}</option>
+            <fieldset [disabled]="sending()">
+              <div class="form-row">
+                <label [class.has-error]="errors().name">Full name
+                  <input type="text" name="name" placeholder="Enter your name" autocomplete="name" maxlength="80" required
+                    [attr.aria-invalid]="errors().name ? 'true' : null" (input)="clearError('name')">
+                  @if (errors().name; as e) { <span class="field-error">{{ e }}</span> }
+                </label>
+                <label [class.has-error]="errors().phone">Mobile number
+                  <input type="tel" name="phone" placeholder="e.g. 98765 43210" autocomplete="tel" inputmode="tel" maxlength="20" required
+                    [attr.aria-invalid]="errors().phone ? 'true' : null" (input)="clearError('phone')">
+                  @if (errors().phone; as e) { <span class="field-error">{{ e }}</span> }
+                </label>
+              </div>
+              <label [class.has-error]="errors().vehicle">Vehicle make &amp; model
+                <input type="text" name="vehicle" placeholder="e.g. Maruti Swift 2021" maxlength="80" required
+                  [attr.aria-invalid]="errors().vehicle ? 'true' : null" (input)="clearError('vehicle')">
+                @if (errors().vehicle; as e) { <span class="field-error">{{ e }}</span> }
+              </label>
+              <label [class.has-error]="errors().service">Service required
+                <select name="service" required [attr.aria-invalid]="errors().service ? 'true' : null" (change)="clearError('service')">
+                  <option value="">Select a service</option>
+                  @for (service of services; track service.name) {
+                    <option>{{ service.name }}</option>
+                  }
+                </select>
+                @if (errors().service; as e) { <span class="field-error">{{ e }}</span> }
+              </label>
+            </fieldset>
+
+            @if (sendFailed()) {
+              <div class="form-alert" role="alert">
+                <strong>Your request didn't go through.</strong>
+                <p>Please check your internet connection and try again: your details are still filled in.
+                  Or call {{ contacts[0].first }} on <a [href]="'tel:' + contacts[0].tel">{{ contacts[0].display }}</a>.</p>
+              </div>
             }
-          </select>
-        </label>
-        <button type="submit" class="btn btn-primary form-submit" [disabled]="sending()">
-          @if (sending()) { Sending… } @else { Request Appointment <app-icon name="arrow" /> }
-        </button>
-        <p class="form-foot"><app-icon name="chat" /> Opens WhatsApp with your details filled in. Just press Send.</p>
-      </form>
+
+            <button type="submit" class="btn btn-primary form-submit" [disabled]="sending()" [attr.aria-busy]="sending()">
+              @if (sending()) { <span class="spinner" aria-hidden="true"></span> Sending your request… }
+              @else { Request Appointment <app-icon name="arrow" /> }
+            </button>
+            <p class="form-foot"><app-icon name="phone" /> We'll call you back to confirm your appointment.</p>
+          </form>
+        }
+      </div>
     </div>
   </section>
 

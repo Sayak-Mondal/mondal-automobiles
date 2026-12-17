@@ -51,14 +51,20 @@ Prices are indicative starting estimates; keep them in step with the workshop's 
 
 ## Booking requests
 
-When a customer presses **Request Appointment**, the request goes out on up to three channels at once.
-All three are configured in [`src/app/booking.config.ts`](src/app/booking.config.ts); an empty value switches a channel off.
+When a customer presses **Request Appointment**, the form checks each field and shows a message under any
+that need fixing. The request is then sent in the background and the customer stays on the page:
 
-### 1. WhatsApp (on by default)
+- **Sent:** the form is replaced by a "Request received" panel with the booking reference, a summary, a
+  **Call** button and **Book another service**.
+- **Not sent:** a message asks them to try again or call, and everything they typed stays in the form.
 
-WhatsApp opens on the customer's device with the booking already written out, addressed to
-`whatsappNumber` (Prabir Mondal, 91432 77059). The customer presses **Send**.
-To use another number, change `whatsappNumber` (country code + number, digits only, e.g. `916290342589`).
+Where the request goes is configured in [`src/app/booking.config.ts`](src/app/booking.config.ts); an empty value switches a channel off.
+
+### 1. Backend (`apiUrl`)
+
+Saved in the backend, where it appears in the admin website and is emailed to the shop. The confirmation
+shows the booking reference the backend returns (for example `MA-7KQ2XD`). If the backend cannot be reached,
+the request goes to the channels below instead.
 
 ### 2. Email (Web3Forms)
 
