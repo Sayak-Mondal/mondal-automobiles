@@ -18,8 +18,7 @@
     {
       "binding": "DB",
       "database_name": "mondal-automobiles",
-      // Filled in after `npx wrangler d1 create mondal-automobiles` (see api/README.md).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a79feb03-e7a3-485b-b6bb-edf65f217b3d",
       "migrations_dir": "migrations"
     }
   ],
