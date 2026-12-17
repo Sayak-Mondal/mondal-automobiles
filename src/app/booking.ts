@@ -74,8 +74,28 @@ export async function sendToSheet(request: BookingRequest, scriptUrl: string): P
   }
 }
 
-/** Sends the request to every configured online channel (email, Google Sheet) in parallel. */
+/** Saves the request in the Mondal Automobiles backend. Resolves to true only when the backend confirms it. */
+export async function sendToApi(request: BookingRequest, apiUrl: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${apiUrl.replace(/\/$/, '')}/v1/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(request),
+      keepalive: true,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Delivers the request online. The backend comes first; if it is not set up or cannot be reached,
+ * the request goes to every other configured channel (email, Google Sheet) in parallel.
+ */
 export async function deliverOnline(request: BookingRequest, config: BookingConfig): Promise<OnlineDelivery> {
+  if (config.apiUrl && (await sendToApi(request, config.apiUrl))) return 'delivered';
   const jobs: Promise<boolean>[] = [];
   if (config.web3formsAccessKey) jobs.push(sendEmail(request, config.web3formsAccessKey));
   if (config.googleSheetUrl) jobs.push(sendToSheet(request, config.googleSheetUrl));

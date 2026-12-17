@@ -24,7 +24,7 @@ describe('booking', () => {
 
   it('reports not-configured and sends nothing when no keys are set', async () => {
     const fetchSpy = spyOn(window, 'fetch');
-    const result = await deliverOnline(request, { whatsappNumber: '1', web3formsAccessKey: '', googleSheetUrl: '' });
+    const result = await deliverOnline(request, { whatsappNumber: '1', apiUrl: '', web3formsAccessKey: '', googleSheetUrl: '' });
     expect(result).toBe('not-configured');
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -34,6 +34,7 @@ describe('booking', () => {
       new Response(JSON.stringify({ success: true }), { status: 200 }));
     const result = await deliverOnline(request, {
       whatsappNumber: '1',
+      apiUrl: '',
       web3formsAccessKey: 'test-key',
       googleSheetUrl: 'https://script.google.com/macros/s/test/exec',
     });
@@ -50,9 +51,41 @@ describe('booking', () => {
     spyOn(window, 'fetch').and.rejectWith(new TypeError('offline'));
     const result = await deliverOnline(request, {
       whatsappNumber: '1',
+      apiUrl: '',
       web3formsAccessKey: 'test-key',
       googleSheetUrl: 'https://script.google.com/macros/s/test/exec',
     });
     expect(result).toBe('failed');
+  });
+
+  it('saves to the backend first and sends no email when it succeeds', async () => {
+    const fetchSpy = spyOn(window, 'fetch').and.callFake(async () =>
+      new Response(JSON.stringify({ ok: true, ref: 'MA-TEST22' }), { status: 201 }));
+    const result = await deliverOnline(request, {
+      whatsappNumber: '1',
+      apiUrl: 'https://api.mondalautomobiles.com/',
+      web3formsAccessKey: 'test-key',
+      googleSheetUrl: '',
+    });
+    expect(result).toBe('delivered');
+    expect(fetchSpy.calls.count()).toBe(1);
+    const [url, init] = fetchSpy.calls.mostRecent().args;
+    expect(String(url)).toBe('https://api.mondalautomobiles.com/v1/bookings');
+    expect(JSON.parse(String(init!.body))).toEqual(request);
+  });
+
+  it('falls back to email when the backend cannot be reached', async () => {
+    const fetchSpy = spyOn(window, 'fetch').and.callFake(async (input) =>
+      String(input).includes('mondalautomobiles.com')
+        ? new Response('{}', { status: 503 })
+        : new Response(JSON.stringify({ success: true }), { status: 200 }));
+    const result = await deliverOnline(request, {
+      whatsappNumber: '1',
+      apiUrl: 'https://api.mondalautomobiles.com',
+      web3formsAccessKey: 'test-key',
+      googleSheetUrl: '',
+    });
+    expect(result).toBe('delivered');
+    expect(fetchSpy.calls.allArgs().map((a) => String(a[0]))).toContain('https://api.web3forms.com/submit');
   });
 });

@@ -3,6 +3,11 @@ name: Deploy Mondal Automobiles to GitHub Pages
 on:
   push:
     branches: [main]
+    # The backend and admin website deploy separately (deploy-api.yml).
+    paths-ignore:
+      - 'api/**'
+      - 'projects/admin/**'
+      - '.github/workflows/deploy-api.yml'
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mondal-automobiles-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // The admin website (built by `npm run build:admin` from the repo root) is served from here.
+  // Requests under /v1 always go to the API code first.
+  "assets": {
+    "directory": "../dist/admin/browser",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mondal-automobiles",
+      // Filled in after `npx wrangler d1 create mondal-automobiles` (see api/README.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "ALLOWED_ORIGINS": "https://mondalautomobiles.com,https://www.mondalautomobiles.com,https://admin.mondalautomobiles.com",
+    "ADMIN_EMAILS": "mondalautomobilesupport@gmail.com",
+    "SHOP_EMAIL": "mondalautomobilesupport@gmail.com",
+    "MAIL_FROM": "Mondal Automobiles <no-reply@mondalautomobiles.com>",
+    "ADMIN_URL": "https://admin.mondalautomobiles.com"
+  },
+
+  // Both addresses point at this one Worker. They need the domain's DNS to be on Cloudflare.
+  "routes": [
+    { "pattern": "api.mondalautomobiles.com", "custom_domain": true },
+    { "pattern": "admin.mondalautomobiles.com", "custom_domain": true }
+  ],
+
+  // Local development (`npm run dev`): allow the local website and log sign-in codes to the terminal.
+  "env": {
+    "dev": {
+      "vars": {
+        "ALLOWED_ORIGINS": "http://localhost:4200,http://localhost:8787",
+        "ADMIN_EMAILS": "mondalautomobilesupport@gmail.com",
+        "SHOP_EMAIL": "mondalautomobilesupport@gmail.com",
+        "MAIL_FROM": "Mondal Automobiles <no-reply@mondalautomobiles.com>",
+        "ADMIN_URL": "http://localhost:8787",
+        "ENVIRONMENT": "development"
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "mondal-automobiles-dev", "database_id": "local-dev", "migrations_dir": "migrations" }
+      ],
+      "routes": []
+    }
+  }
+}

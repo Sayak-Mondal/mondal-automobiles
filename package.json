@@ -3,10 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "ng serve mondal-automobiles",
+    "start:admin": "ng serve admin --proxy-config projects/admin/proxy.conf.json",
+    "build": "ng build mondal-automobiles",
+    "build:admin": "ng build admin",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test mondal-automobiles",
+    "test:admin": "ng test admin"
   },
   "prettier": {
     "printWidth": 100,
