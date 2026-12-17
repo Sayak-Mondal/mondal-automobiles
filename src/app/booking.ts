@@ -5,8 +5,6 @@ export interface BookingRequest {
   phone: string;
   vehicle: string;
   service: string;
-  /** yyyy-mm-dd from the date input, or empty when no date was picked. */
-  date: string;
 }
 
 /** Outcome of the email and Google Sheet channels together. */
@@ -14,12 +12,6 @@ export type OnlineDelivery = 'delivered' | 'failed' | 'not-configured';
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const TIMEOUT_MS = 15000;
-
-export function formatDate(isoDate: string): string {
-  if (!isoDate) return 'Any day';
-  const [year, month, day] = isoDate.split('-');
-  return `${day}-${month}-${year}`;
-}
 
 export function whatsAppMessage(request: BookingRequest): string {
   return [
@@ -29,7 +21,6 @@ export function whatsAppMessage(request: BookingRequest): string {
     `Phone: ${request.phone}`,
     `Vehicle: ${request.vehicle}`,
     `Service: ${request.service}`,
-    `Preferred date: ${formatDate(request.date)}`,
   ].join('\n');
 }
 
@@ -51,7 +42,6 @@ export async function sendEmail(request: BookingRequest, accessKey: string): Pro
         Phone: request.phone,
         Vehicle: request.vehicle,
         Service: request.service,
-        'Preferred date': formatDate(request.date),
       }),
       keepalive: true,
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -74,7 +64,7 @@ export async function sendToSheet(request: BookingRequest, scriptUrl: string): P
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ ...request, date: formatDate(request.date) }),
+      body: JSON.stringify(request),
       keepalive: true,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

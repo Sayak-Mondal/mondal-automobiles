@@ -1,24 +1,19 @@
-import { BookingRequest, deliverOnline, formatDate, whatsAppMessage, whatsAppUrl } from './booking';
+import { BookingRequest, deliverOnline, whatsAppMessage, whatsAppUrl } from './booking';
 
 const request: BookingRequest = {
   name: 'Sayak Mondal',
   phone: '98765 43210',
   vehicle: 'Maruti Swift 2021',
   service: 'Diagnostic Scan',
-  date: '2026-12-18',
 };
 
 describe('booking', () => {
-  it('formats dates as dd-mm-yyyy and handles no date', () => {
-    expect(formatDate('2026-12-18')).toBe('18-12-2026');
-    expect(formatDate('')).toBe('Any day');
-  });
-
   it('writes every detail into the WhatsApp message', () => {
     const message = whatsAppMessage(request);
-    for (const part of ['Sayak Mondal', '98765 43210', 'Maruti Swift 2021', 'Diagnostic Scan', '18-12-2026']) {
+    for (const part of ['Sayak Mondal', '98765 43210', 'Maruti Swift 2021', 'Diagnostic Scan']) {
       expect(message).toContain(part);
     }
+    expect(message).not.toContain('date');
   });
 
   it('builds a wa.me link with the message encoded', () => {

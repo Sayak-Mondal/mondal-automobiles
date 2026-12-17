@@ -249,7 +249,7 @@
 
       <form class="booking-form reveal" style="--d: .1s" (submit)="submitBooking($event)">
         <h3 class="form-title">Request an appointment</h3>
-        <p class="form-sub">Share a few details and pick a preferred date.</p>
+        <p class="form-sub">Share a few details about your car and the service you need.</p>
 
         @if (booking(); as b) {
           <div class="success-message" role="status">
@@ -277,17 +277,14 @@
             pattern="[+]?[0-9][0-9 ]{8,14}" title="Enter a valid mobile number, e.g. 98765 43210"></label>
         </div>
         <label>Vehicle make &amp; model<input type="text" name="vehicle" placeholder="e.g. Maruti Swift 2021" required></label>
-        <div class="form-row">
-          <label>Service required
-            <select name="service" required>
-              <option value="">Select a service</option>
-              @for (service of services; track service.name) {
-                <option>{{ service.name }}</option>
-              }
-            </select>
-          </label>
-          <label>Preferred date<input type="date" name="date" [min]="today"></label>
-        </div>
+        <label>Service required
+          <select name="service" required>
+            <option value="">Select a service</option>
+            @for (service of services; track service.name) {
+              <option>{{ service.name }}</option>
+            }
+          </select>
+        </label>
         <button type="submit" class="btn btn-primary form-submit" [disabled]="sending()">
           @if (sending()) { Sending… } @else { Request Appointment <app-icon name="arrow" /> }
         </button>

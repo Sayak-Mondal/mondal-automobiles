@@ -4,7 +4,7 @@
  * Setup steps: README.md, "Booking requests" > "Google Sheet".
  */
 const SHEET_NAME = 'Bookings';
-const HEADERS = ['Received', 'Name', 'Phone', 'Vehicle', 'Service', 'Preferred date', 'Status'];
+const HEADERS = ['Received', 'Name', 'Phone', 'Vehicle', 'Service', 'Status'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -26,7 +26,6 @@ function doPost(e) {
       clean(data.phone),
       clean(data.vehicle),
       clean(data.service),
-      clean(data.date),
       'New',
     ]);
 

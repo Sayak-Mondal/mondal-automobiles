@@ -30,11 +30,6 @@ interface Contact {
 
 const FOUNDED = 1970;
 
-function toLocalIsoDate(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
 @Component({
   selector: 'app-root',
   imports: [Icon],
@@ -46,7 +41,6 @@ export class App {
   protected readonly founded = FOUNDED;
   protected readonly currentYear = new Date().getFullYear();
   protected readonly years = this.currentYear - FOUNDED;
-  protected readonly today = toLocalIsoDate(new Date());
 
   protected readonly email = 'mondalautomobilesupport@gmail.com';
   /** Name and domain, so long addresses can wrap before the @ on small screens. */
@@ -215,7 +209,6 @@ export class App {
       phone: field('phone'),
       vehicle: field('vehicle'),
       service: field('service'),
-      date: field('date'),
     };
     const url = whatsAppUrl(BOOKING_CONFIG.whatsappNumber, request);
 
