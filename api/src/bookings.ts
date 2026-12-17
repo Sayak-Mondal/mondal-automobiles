@@ -10,7 +10,7 @@ export type Status = (typeof STATUSES)[number];
 
 const BOOKINGS_PER_IP_PER_HOUR = 10;
 
-interface BookingRow {
+export interface BookingRow {
   id: number;
   ref: string;
   name: string;
@@ -41,10 +41,10 @@ const toBooking = (b: BookingRow) => ({
   updatedAt: b.updated_at,
 });
 
-const SELECT_BOOKING = `SELECT b.*, COALESCE(NULLIF(u.name, ''), u.email) AS assignee_name
+export const SELECT_BOOKING = `SELECT b.*, COALESCE(NULLIF(u.name, ''), u.email) AS assignee_name
   FROM bookings b LEFT JOIN users u ON u.id = b.assigned_to`;
 
-async function addEvent(env: Env, bookingId: number, actor: User | null, type: string, detail: string) {
+export async function addEvent(env: Env, bookingId: number, actor: User | null, type: string, detail: string) {
   await env.DB.prepare('INSERT INTO booking_events (booking_id, actor_id, type, detail, created_at) VALUES (?, ?, ?, ?, ?)')
     .bind(bookingId, actor?.id ?? null, type, detail, nowIso())
     .run();
@@ -172,6 +172,7 @@ adminBookings.patch('/:id{[0-9]+}', async (c) => {
   }
   let assignedTo = current.assigned_to;
   let assigneeName: string | null = null;
+  let newVendor: User | null = null;
   if (body['assignedTo'] !== undefined) {
     if (body['assignedTo'] === null) assignedTo = null;
     else {
@@ -179,6 +180,7 @@ adminBookings.patch('/:id{[0-9]+}', async (c) => {
       if (!vendor) badRequest('Choose an active vendor.');
       assignedTo = vendor.id;
       assigneeName = vendor.name || vendor.email;
+      newVendor = vendor;
     }
   }
   if (status === 'assigned' && !assignedTo) badRequest('Choose a vendor before marking the booking as assigned.');
@@ -190,7 +192,28 @@ adminBookings.patch('/:id{[0-9]+}', async (c) => {
     .run();
   if (status !== current.status) await addEvent(c.env, id, actor, 'status', `${current.status} → ${status}`);
   if (notes !== undefined && notes !== current.notes) await addEvent(c.env, id, actor, 'note', notes);
-  if (assignedTo !== current.assigned_to) await addEvent(c.env, id, actor, 'assigned', assignedTo ? `Assigned to ${assigneeName}` : 'Unassigned');
+  if (assignedTo !== current.assigned_to) {
+    await addEvent(c.env, id, actor, 'assigned', assignedTo ? `Assigned to ${assigneeName}` : 'Unassigned');
+    // Tell the vendor straight away, with a link to the job in the vendor portal.
+    if (newVendor) {
+      c.executionCtx.waitUntil(
+        sendMail(c.env, {
+          to: newVendor.email,
+          subject: `New job ${current.ref}: ${current.service}`,
+          text: [
+            'Mondal Automobiles has assigned you a new job.',
+            '',
+            `Reference: ${current.ref}`,
+            `Service: ${current.service}`,
+            `Car: ${current.vehicle}`,
+            `Customer: ${current.name}, ${current.phone}`,
+            '',
+            `Open it in the vendor portal: ${c.env.VENDOR_URL}/jobs/${id}`,
+          ].join('\n'),
+        }),
+      );
+    }
+  }
 
   const updated = await db.prepare(`${SELECT_BOOKING} WHERE b.id = ?`).bind(id).first<BookingRow>();
   return c.json({ booking: toBooking(updated!) });

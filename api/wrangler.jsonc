@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
 
-  // The admin website (built by `npm run build:admin` from the repo root) is served from here.
+  // The admin website and vendor portal (built by `npm run build:admin` from the repo root) are served from here.
   // Requests under /v1 always go to the API code first.
   "assets": {
     "directory": "../dist/admin/browser",
@@ -24,17 +24,19 @@
   ],
 
   "vars": {
-    "ALLOWED_ORIGINS": "https://mondalautomobiles.com,https://www.mondalautomobiles.com,https://admin.mondalautomobiles.com",
+    "ALLOWED_ORIGINS": "https://mondalautomobiles.com,https://www.mondalautomobiles.com,https://admin.mondalautomobiles.com,https://vendor.mondalautomobiles.com",
     "ADMIN_EMAILS": "mondalautomobilesupport@gmail.com",
     "SHOP_EMAIL": "mondalautomobilesupport@gmail.com",
     "MAIL_FROM": "Mondal Automobiles <no-reply@mondalautomobiles.com>",
-    "ADMIN_URL": "https://admin.mondalautomobiles.com"
+    "ADMIN_URL": "https://admin.mondalautomobiles.com",
+    "VENDOR_URL": "https://vendor.mondalautomobiles.com"
   },
 
-  // Both addresses point at this one Worker. They need the domain's DNS to be on Cloudflare.
+  // All three addresses point at this one Worker. They need the domain's DNS to be on Cloudflare.
   "routes": [
     { "pattern": "api.mondalautomobiles.com", "custom_domain": true },
-    { "pattern": "admin.mondalautomobiles.com", "custom_domain": true }
+    { "pattern": "admin.mondalautomobiles.com", "custom_domain": true },
+    { "pattern": "vendor.mondalautomobiles.com", "custom_domain": true }
   ],
 
   // Local development (`npm run dev`): allow the local website and log sign-in codes to the terminal.
@@ -46,6 +48,7 @@
         "SHOP_EMAIL": "mondalautomobilesupport@gmail.com",
         "MAIL_FROM": "Mondal Automobiles <no-reply@mondalautomobiles.com>",
         "ADMIN_URL": "http://localhost:8787",
+        "VENDOR_URL": "http://localhost:8787",
         "ENVIRONMENT": "development"
       },
       "d1_databases": [

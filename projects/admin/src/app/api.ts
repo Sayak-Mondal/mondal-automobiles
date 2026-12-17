@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { PORTAL } from './portal';
 
 export type Role = 'admin' | 'vendor';
 export type Status = 'new' | 'confirmed' | 'assigned' | 'in_progress' | 'completed' | 'cancelled';
@@ -43,6 +44,27 @@ export interface BookingList {
   counts: Record<Status, number>;
 }
 
+/** A booking as a vendor sees it: no admin notes or assignment details. */
+export interface Job {
+  id: number;
+  ref: string;
+  name: string;
+  phone: string;
+  vehicle: string;
+  service: string;
+  status: Status;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface JobNote {
+  id: number;
+  text: string;
+  createdAt: string;
+}
+
+export type VendorStatus = 'assigned' | 'in_progress' | 'completed';
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -52,10 +74,11 @@ export class ApiError extends Error {
   }
 }
 
-const TOKEN_KEY = 'ma-admin-token';
-const USER_KEY = 'ma-admin-user';
+// Kept apart per portal, so testing both on localhost never mixes the two sign-ins.
+const TOKEN_KEY = `ma-${PORTAL}-token`;
+const USER_KEY = `ma-${PORTAL}-user`;
 
-/** Talks to the Mondal Automobiles API. The admin website is served from the same address, so paths are relative. */
+/** Talks to the Mondal Automobiles API. The admin website and vendor portal are served from the same address, so paths are relative. */
 @Injectable({ providedIn: 'root' })
 export class Api {
   private readonly router = inject(Router);
@@ -140,5 +163,19 @@ export class Api {
 
   updateUser(id: number, changes: Partial<Pick<User, 'name' | 'phone' | 'role' | 'active'>>) {
     return this.request<{ user: User }>('PATCH', `/admin/users/${id}`, changes);
+  }
+
+  /* Vendor portal */
+
+  jobs() {
+    return this.request<{ open: Job[]; done: Job[] }>('GET', '/vendor/jobs');
+  }
+
+  job(id: number) {
+    return this.request<{ job: Job; notes: JobNote[] }>('GET', `/vendor/jobs/${id}`);
+  }
+
+  updateJob(id: number, changes: { status?: VendorStatus; note?: string }) {
+    return this.request<{ job: Job; notes: JobNote[] }>('PATCH', `/vendor/jobs/${id}`, changes);
   }
 }

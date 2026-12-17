@@ -11,6 +11,8 @@ export interface Env {
   MAIL_FROM: string;
   /** Link to the admin website, used in emails. */
   ADMIN_URL: string;
+  /** Link to the vendor portal, used in emails to vendors. */
+  VENDOR_URL: string;
   /** Secret: Resend API key. Without it, emails are not sent (codes are logged in local development). */
   RESEND_API_KEY?: string;
   /** Secret: Cloudflare Turnstile secret. Without it, the spam check is skipped. */

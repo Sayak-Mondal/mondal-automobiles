@@ -235,3 +235,93 @@ describe('admin', () => {
     expect(users.data.users.map((u: any) => u.email)).toContain('arup@example.com');
   });
 });
+
+describe('vendor portal', () => {
+  /** An admin, a vendor with one assigned job, and a second vendor. */
+  async function setup() {
+    const admin = await signIn('owner@example.com');
+    const add = async (email: string, name: string) =>
+      (await call('/v1/admin/users', { token: admin, body: { email, name, role: 'vendor' } })).data.user ??
+      (await call('/v1/admin/users', { token: admin })).data.users.find((u: any) => u.email === email);
+    const vendor = await add('bose@example.com', 'Bose Tyres');
+    const other = await add('das@example.com', 'Das Motors');
+
+    const { data } = await call('/v1/bookings', { body: { ...validBooking, name: 'Mitali Roy', vehicle: 'Hyundai i20' } });
+    const list = await call(`/v1/admin/bookings?q=${data.ref}`, { token: admin });
+    const id = list.data.bookings[0].id;
+    sent = [];
+    const assigned = await call(`/v1/admin/bookings/${id}`, { method: 'PATCH', token: admin, body: { assignedTo: vendor.id, status: 'assigned', notes: 'Internal: regular customer' } });
+    expect(assigned.status).toBe(200);
+    return { admin, id, ref: data.ref as string, vendor, other };
+  }
+
+  it('emails the vendor when a job is assigned to them', async () => {
+    const { ref, id } = await setup();
+    const mail = sent.find((m) => m.to[0] === 'bose@example.com');
+    expect(mail?.subject).toBe(`New job ${ref}: General Service`);
+    expect(mail?.text).toContain('Hyundai i20');
+    expect(mail?.text).toContain(`/jobs/${id}`);
+  });
+
+  it('is only for vendors', async () => {
+    const { admin } = await setup();
+    expect((await call('/v1/vendor/jobs')).status).toBe(401);
+    expect((await call('/v1/vendor/jobs', { token: admin })).status).toBe(403);
+  });
+
+  it('shows a vendor only their own jobs, without the admin notes', async () => {
+    const { id } = await setup();
+    const bose = await signIn('bose@example.com');
+    const das = await signIn('das@example.com');
+
+    const mine = await call('/v1/vendor/jobs', { token: bose });
+    expect(mine.status).toBe(200);
+    const job = mine.data.open.find((j: any) => j.id === id);
+    expect(job).toMatchObject({ name: 'Mitali Roy', vehicle: 'Hyundai i20', status: 'assigned' });
+    expect(JSON.stringify(mine.data)).not.toContain('regular customer');
+
+    expect((await call('/v1/vendor/jobs', { token: das })).data.open.map((j: any) => j.id)).not.toContain(id);
+    expect((await call(`/v1/vendor/jobs/${id}`, { token: das })).status).toBe(404);
+    expect((await call(`/v1/vendor/jobs/${id}`, { method: 'PATCH', token: das, body: { status: 'completed' } })).status).toBe(404);
+  });
+
+  it('lets the vendor start, note and complete a job, and tells the shop', async () => {
+    const { admin, id, ref } = await setup();
+    const bose = await signIn('bose@example.com');
+    const patch = (body: object) => call(`/v1/vendor/jobs/${id}`, { method: 'PATCH', token: bose, body });
+
+    expect((await patch({ status: 'cancelled' })).status).toBe(400);
+    expect((await patch({})).status).toBe(400);
+
+    const started = await patch({ status: 'in_progress' });
+    expect(started.data.job.status).toBe('in_progress');
+
+    const noted = await patch({ note: 'Front tyres worn, replacing both.' });
+    expect(noted.data.notes.map((n: any) => n.text)).toEqual(['Front tyres worn, replacing both.']);
+
+    sent = [];
+    const done = await patch({ status: 'completed', note: 'Done, wheel alignment checked.' });
+    expect(done.data.job.status).toBe('completed');
+    expect(done.data.notes).toHaveLength(2);
+    const mail = sent.find((m) => m.to[0] === 'mondalautomobilesupport@gmail.com');
+    expect(mail?.subject).toBe(`Job ${ref} completed by Bose Tyres`);
+    expect(mail?.text).toContain('Done, wheel alignment checked.');
+
+    const list = await call('/v1/vendor/jobs', { token: bose });
+    expect(list.data.done.map((j: any) => j.id)).toContain(id);
+    expect(list.data.open.map((j: any) => j.id)).not.toContain(id);
+
+    // The admin sees every step in the booking history, by the vendor's name.
+    const history = (await call(`/v1/admin/bookings/${id}`, { token: admin })).data.events;
+    expect(history.filter((e: any) => e.actor === 'Bose Tyres').map((e: any) => e.type)).toEqual(['status', 'note', 'status', 'note']);
+  });
+
+  it('locks cancelled jobs', async () => {
+    const { admin, id } = await setup();
+    const bose = await signIn('bose@example.com');
+    await call(`/v1/admin/bookings/${id}`, { method: 'PATCH', token: admin, body: { status: 'cancelled' } });
+    expect((await call('/v1/vendor/jobs', { token: bose })).data.done.map((j: any) => j.id)).toContain(id);
+    const res = await call(`/v1/vendor/jobs/${id}`, { method: 'PATCH', token: bose, body: { note: 'Too late' } });
+    expect(res.status).toBe(409);
+  });
+});

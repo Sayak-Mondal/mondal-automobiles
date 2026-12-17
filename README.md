@@ -30,15 +30,17 @@ The compiled website is written to `dist/mondal-automobiles`.
 
 ## Backend and admin website
 
-This repository holds three parts:
+This repository holds these parts:
 
 | Part | Folder | Address | Hosting |
 |---|---|---|---|
 | Public website | `src/` | mondalautomobiles.com | GitHub Pages |
 | Admin website | `projects/admin/` | admin.mondalautomobiles.com | Cloudflare (served by the backend) |
+| Vendor portal | `projects/admin/src/app/vendor/` | vendor.mondalautomobiles.com | Cloudflare (same files as the admin website) |
 | Backend API | `api/` | api.mondalautomobiles.com | Cloudflare Workers + D1 database |
 
-The admin website lets the family see every booking, call or WhatsApp the customer, change a booking's status, add notes, assign the work to a vendor, and manage who can sign in. One-time setup, local development and the API reference are in [`api/README.md`](api/README.md).
+The admin website lets the family see every booking, call or WhatsApp the customer, change a booking's status, add notes, assign the work to a vendor, and manage who can sign in.
+Vendors use the vendor portal to see only the jobs assigned to them, call the customer, start and complete each job, and leave notes for the family. One-time setup, local development and the API reference are in [`api/README.md`](api/README.md).
 
 ```bash
 npm run build:admin   # build the admin website

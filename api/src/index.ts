@@ -7,10 +7,11 @@ import { adminBookings, publicBookings } from './bookings';
 import type { AppEnv } from './env';
 import { csv } from './lib/util';
 import { adminUsers } from './users';
+import { vendorJobs } from './vendor';
 
 /**
  * Mondal Automobiles API, version 1.
- * The same API serves the admin website now and the admin and vendor apps later.
+ * The same API serves the admin website, the vendor portal, and later the admin and vendor apps.
  */
 const api = new Hono<AppEnv>();
 
@@ -30,6 +31,7 @@ api.route('/auth', auth);
 api.route('/bookings', publicBookings);
 api.route('/admin/bookings', adminBookings);
 api.route('/admin/users', adminUsers);
+api.route('/vendor/jobs', vendorJobs);
 
 api.all('*', (c) => c.json({ error: 'Not found.' }, 404));
 api.onError((err, c) => {
@@ -40,7 +42,8 @@ api.onError((err, c) => {
 
 const app = new Hono<AppEnv>();
 app.route('/v1', api);
-// Everything outside /v1 is the admin website (static files built from projects/admin).
+// Everything outside /v1 is the admin website and vendor portal: one set of static files (projects/admin)
+// that shows the vendor screens when opened at vendor.mondalautomobiles.com.
 app.all('*', async (c) => (c.env.ASSETS ? c.env.ASSETS.fetch(c.req.raw) : c.text('Not found', 404)));
 
 export default app;

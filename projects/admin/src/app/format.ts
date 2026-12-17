@@ -11,6 +11,18 @@ export const STATUS_LABELS: Record<Status, string> = {
 
 export const STATUSES = Object.keys(STATUS_LABELS) as Status[];
 
+/** Status words a vendor sees: a job given to them is "Not started" until they start it. */
+export const VENDOR_STATUS_LABELS: Record<Status, string> = {
+  new: 'Not started',
+  confirmed: 'Not started',
+  assigned: 'Not started',
+  in_progress: 'In progress',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
+
+export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? name;
+
 /** "5 min ago", "Yesterday, 4:30 pm", "12 Dec, 10:05 am" (Kolkata time). */
 export function when(iso: string): string {
   const date = new Date(iso);
@@ -44,4 +56,9 @@ export function prettyPhone(phone: string): string {
   if (digits.length === 12 && digits.startsWith('91')) return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
   if (digits.length === 10) return `${digits.slice(0, 5)} ${digits.slice(5)}`;
   return phone;
+}
+
+/** when(), lower-cased where it follows other words: "Updated just now", "Updated today, 4:30 pm". */
+export function whenInline(iso: string): string {
+  return when(iso).replace(/^(Just now|Today|Yesterday)/, (word) => word.toLowerCase());
 }

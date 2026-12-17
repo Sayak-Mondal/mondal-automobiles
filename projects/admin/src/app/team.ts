@@ -10,7 +10,7 @@ import { prettyPhone } from './format';
     <div class="page-head">
       <h1>Team</h1>
     </div>
-    <p class="muted">People who can sign in. <strong>Admins</strong> see everything here. <strong>Vendors</strong> will use the vendor app to see only the jobs assigned to them.</p>
+    <p class="muted">People who can sign in. <strong>Admins</strong> see everything here. <strong>Vendors</strong> sign in at <a href="https://vendor.mondalautomobiles.com" target="_blank" rel="noopener">vendor.mondalautomobiles.com</a> and see only the jobs assigned to them.</p>
 
     @if (error()) {
       <p class="alert" role="alert">{{ error() }}</p>

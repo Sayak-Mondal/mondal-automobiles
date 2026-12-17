@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Api } from './api';
+import { PORTAL, PORTAL_URLS, type Portal } from './portal';
 
 @Component({
   selector: 'app-login',
@@ -11,12 +12,18 @@ import { Api } from './api';
       <div class="login-card">
         <div class="brand brand-lg">
           <span class="brand-mark">MA</span>
-          <span><strong>Mondal</strong><small>Automobiles · Admin</small></span>
+          <span><strong>Mondal</strong><small>Automobiles · {{ portal === 'vendor' ? 'Vendors' : 'Admin' }}</small></span>
         </div>
 
         @if (step() === 'email') {
-          <h1>Sign in</h1>
-          <p class="muted">Enter your email. We'll send you a 6-digit code.</p>
+          <h1>{{ portal === 'vendor' ? 'Vendor sign in' : 'Sign in' }}</h1>
+          <p class="muted">
+            @if (portal === 'vendor') {
+              Enter the email Mondal Automobiles added you with. We'll send you a 6-digit code.
+            } @else {
+              Enter your email. We'll send you a 6-digit code.
+            }
+          </p>
           <form (ngSubmit)="sendCode()">
             <label class="field">
               <span>Email</span>
@@ -40,6 +47,12 @@ import { Api } from './api';
         @if (error()) {
           <p class="alert" role="alert">{{ error() }}</p>
         }
+        @if (wrongPortal(); as other) {
+          <p class="alert" role="alert">
+            This account is for the {{ other === 'admin' ? 'admin website' : 'vendor portal' }}.
+            <a [href]="urls[other]">Sign in there instead</a>.
+          </p>
+        }
       </div>
     </main>
   `,
@@ -50,6 +63,10 @@ export class Login {
   protected readonly step = signal<'email' | 'code'>('email');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  /** Set when someone signs in here with an account meant for the other portal. */
+  protected readonly wrongPortal = signal<Portal | null>(null);
+  protected readonly portal = PORTAL;
+  protected readonly urls = PORTAL_URLS;
   protected email = '';
   protected code = '';
 
@@ -63,8 +80,14 @@ export class Login {
 
   protected async verify() {
     await this.run(async () => {
-      await this.api.verify(this.email.trim(), this.code);
-      await this.router.navigate(['/bookings']);
+      const user = await this.api.verify(this.email.trim(), this.code);
+      if (user.role !== PORTAL) {
+        await this.api.signOut();
+        this.step.set('email');
+        this.wrongPortal.set(user.role);
+        return;
+      }
+      await this.router.navigate(['/']);
     });
   }
 
@@ -76,6 +99,7 @@ export class Login {
   private async run(action: () => Promise<void>) {
     this.busy.set(true);
     this.error.set('');
+    this.wrongPortal.set(null);
     try {
       await action();
     } catch (err) {

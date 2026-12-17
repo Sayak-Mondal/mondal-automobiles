@@ -5,8 +5,9 @@ One Cloudflare Worker that:
 - saves booking requests from the website in a database (Cloudflare D1),
 - emails the shop about each new booking (through Resend),
 - signs people in with a 6-digit code sent to their email,
-- serves the **admin website** at `admin.mondalautomobiles.com` (built from `projects/admin`),
-- answers the **API** at `api.mondalautomobiles.com/v1`, the same API the admin and vendor apps will use later.
+- serves the **admin website** at `admin.mondalautomobiles.com` and the **vendor portal** at `vendor.mondalautomobiles.com`
+  (both built from `projects/admin`; the address decides which screens show),
+- answers the **API** at `api.mondalautomobiles.com/v1`, the same API future phone apps can use.
 
 Everything here fits in Cloudflare's and Resend's free plans at a garage's volume.
 
@@ -64,11 +65,16 @@ From then on, every push that changes `api/` or `projects/admin/` tests and depl
 
 ### 6. Connect the website (developer)
 
-In `src/app/booking.config.ts`, set `apiUrl: 'https://api.mondalautomobiles.com'`, then push. Bookings then appear in the admin website. If the backend is ever unreachable, the form falls back to the Web3Forms email, and the WhatsApp message is sent either way.
+In `src/app/booking.config.ts`, set `apiUrl: 'https://api.mondalautomobiles.com'`, then push. Bookings then appear in the admin website. If the backend is ever unreachable, the form falls back to the Web3Forms email.
 
 ### 7. First sign-in
 
 Open <https://admin.mondalautomobiles.com> and sign in with an address listed in `ADMIN_EMAILS` (in `wrangler.jsonc`; currently `mondalautomobilesupport@gmail.com`). Then add Prabir, Arup and any vendors on the **Team** page.
+
+Vendors sign in at <https://vendor.mondalautomobiles.com> with the email they were added with. When a booking is
+assigned to them they get an email with a link to the job. In the portal they see only their own jobs, call the
+customer, start and complete each job, and add notes. Every step shows in the booking's history in the admin
+website, and the shop gets an email when a vendor completes a job. Admin notes stay internal.
 
 ## Working on it locally
 
@@ -76,7 +82,7 @@ Open <https://admin.mondalautomobiles.com> and sign in with an address listed in
 npm run build:admin        # in the repo root: builds the admin website
 cd api
 npm run db:migrate:local   # creates the local database
-npm run dev                # http://localhost:8787
+npm run dev                # http://localhost:8787 (admin), http://localhost:8787/?portal=vendor (vendor portal)
 npm test                   # tests run inside the Workers runtime with a throwaway database
 ```
 
@@ -104,12 +110,14 @@ To call a signed-in endpoint, send `Authorization: Bearer <token>`. A session la
 | GET | `/v1/admin/users` | admin | everyone who can sign in |
 | POST | `/v1/admin/users` | admin | `{ email, name, phone?, role: 'admin' \| 'vendor' }` |
 | PATCH | `/v1/admin/users/:id` | admin | `{ name?, phone?, role?, active? }` |
+| GET | `/v1/vendor/jobs` | vendor | their own jobs: `{ open, done }` |
+| GET | `/v1/vendor/jobs/:id` | vendor | `{ job, notes }` (their own notes only) |
+| PATCH | `/v1/vendor/jobs/:id` | vendor | `{ status?: 'assigned' \| 'in_progress' \| 'completed', note? }` |
 
 A booking moves through these statuses: `new` → `confirmed` → `assigned` (to a vendor) → `in_progress` → `completed`. It can also become `cancelled`. Every change is recorded in the booking's history.
 
 **Built in for later:**
-- **Vendor app:** vendors already exist as a role and bookings can already be assigned to them. The vendor app needs only `GET /v1/vendor/jobs` and `PATCH /v1/vendor/jobs/:id`, limited to the vendor's own jobs.
-- **Phone apps:** they sign in with the same email-code flow and send the token in the same way.
+- **Phone apps** (admin and vendor): they sign in with the same email-code flow and send the token in the same way.
 
 **Safety measures:**
 - Sign-in codes and session tokens are stored only as hashes.
