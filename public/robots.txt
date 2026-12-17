@@ -1,4 +1,39 @@
+# Mondal Automobiles: https://mondalautomobiles.com
+# Search engines and AI answer engines may crawl the whole site.
+# A short plain-text summary for AI assistants is at https://mondalautomobiles.com/llms.txt
+
 User-agent: *
+Allow: /
+
+# OpenAI: ChatGPT Search and pages people open from ChatGPT are allowed.
+# GPTBot (collects data to train OpenAI's models) is opted out.
+# To allow model training as well, change "Disallow" to "Allow" below.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+# Other AI search assistants: Perplexity, Claude, Microsoft Copilot (Bing), Apple.
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://mondalautomobiles.com/sitemap.xml

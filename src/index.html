@@ -8,11 +8,21 @@
   <meta name="description" content="Trusted car service and repair garage on Sarat Bose Road (Lansdowne), Bhowanipore, Kolkata since 1970. General service, AC repair, brakes, tyres, denting-painting. Call 91432 77059.">
   <meta name="theme-color" content="#0c1719">
   <link rel="canonical" href="https://mondalautomobiles.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="geo.region" content="IN-WB">
+  <meta name="geo.placename" content="Bhowanipore, Kolkata">
+  <meta name="geo.position" content="22.5286064;88.3516073">
+  <meta name="ICBM" content="22.5286064, 88.3516073">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mondal Automobiles">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://mondalautomobiles.com/">
   <meta property="og:title" content="Mondal Automobiles | Car Service &amp; Repair in Lansdowne, Kolkata">
   <meta property="og:description" content="Car service, repairs, diagnostics and classic car care since 1970. Call Prabir Mondal on +91 91432 77059.">
   <meta property="og:image" content="https://mondalautomobiles.com/images/gopinath-mondal.jpg">
+  <meta property="og:image:alt" content="The late Gopinath Mondal, who founded Mondal Automobiles in 1970">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/plain" href="https://mondalautomobiles.com/llms.txt" title="Mondal Automobiles summary for AI assistants">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,29 +33,453 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "Mondal Automobiles",
-    "description": "Family-run car service and repair garage on Sarat Bose Road (Lansdowne Road), Bhowanipore, Kolkata, since 1970.",
-    "url": "https://mondalautomobiles.com/",
-    "image": "https://mondalautomobiles.com/images/gopinath-mondal.jpg",
-    "logo": "https://mondalautomobiles.com/icon-512.png",
-    "telephone": ["+91 91432 77059", "+91 62903 42589"],
-    "email": "mondalautomobilesupport@gmail.com",
-    "foundingDate": "1970",
-    "founder": { "@type": "Person", "name": "Gopinath Mondal" },
-    "address": { "@type": "PostalAddress", "streetAddress": "54, Sarat Bose Rd, Bakul Bagan, Bhowanipore", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700025", "addressCountry": "IN" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 22.5286064, "longitude": 88.3516073 },
-    "hasMap": "https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6",
-    "sameAs": ["https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6"],
-    "priceRange": "₹₹",
-    "areaServed": ["Lansdowne", "Bhowanipore", "Bakul Bagan", "Elgin Road", "Hazra", "Kalighat", "Ballygunge", "Minto Park", "Kolkata"],
-    "knowsAbout": ["Car service", "Car repair", "Engine oil change", "Brake service", "Wheel alignment", "Car AC repair", "Tyre replacement", "Denting and painting", "Car diagnostics", "Classic car restoration"],
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:30",
-      "closes": "19:00"
-    }]
+    "@graph": [
+      {
+        "@type": "AutoRepair",
+        "@id": "https://mondalautomobiles.com/#business",
+        "name": "Mondal Automobiles",
+        "description": "Family-run car service and repair garage on Sarat Bose Road (formerly Lansdowne Road), Bhowanipore, Kolkata, since 1970. Founded by the late Gopinath Mondal and run today by his sons, Prabir Mondal and Arup Mondal.",
+        "slogan": "Care for every car. Confidence for every road.",
+        "url": "https://mondalautomobiles.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mondalautomobiles.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": [
+          "https://mondalautomobiles.com/images/gopinath-mondal.jpg",
+          "https://mondalautomobiles.com/images/prabir-mondal.jpg",
+          "https://mondalautomobiles.com/images/arup-mondal.jpg"
+        ],
+        "telephone": "+91-91432-77059",
+        "email": "mondalautomobilesupport@gmail.com",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": "Prabir Mondal",
+            "telephone": "+91-91432-77059",
+            "areaServed": "IN"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": "Arup Mondal",
+            "telephone": "+91-62903-42589",
+            "areaServed": "IN"
+          }
+        ],
+        "foundingDate": "1970",
+        "founder": {
+          "@id": "https://mondalautomobiles.com/#gopinath-mondal"
+        },
+        "employee": [
+          {
+            "@id": "https://mondalautomobiles.com/#prabir-mondal"
+          },
+          {
+            "@id": "https://mondalautomobiles.com/#arup-mondal"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "54, Sarat Bose Rd, Bakul Bagan, Bhowanipore",
+          "addressLocality": "Kolkata",
+          "addressRegion": "West Bengal",
+          "postalCode": "700025",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 22.5286064,
+          "longitude": 88.3516073
+        },
+        "hasMap": "https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6",
+        "sameAs": [
+          "https://maps.app.goo.gl/BWGWbkmcY9Bb2Swa6"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "08:30",
+            "closes": "19:00"
+          }
+        ],
+        "priceRange": "₹400 – ₹2,999+",
+        "currenciesAccepted": "INR",
+        "areaServed": [
+          {
+            "@type": "Place",
+            "name": "Lansdowne, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Bhowanipore, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Bakul Bagan, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Elgin Road, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Hazra, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Kalighat, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Ballygunge, Kolkata"
+          },
+          {
+            "@type": "Place",
+            "name": "Minto Park, Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          }
+        ],
+        "knowsAbout": [
+          "Car service",
+          "Car repair",
+          "Engine oil change",
+          "Brake service",
+          "Wheel alignment",
+          "Car AC repair",
+          "Car battery service",
+          "Tyre replacement",
+          "Denting and painting",
+          "Car diagnostics",
+          "Emergency car repair",
+          "Classic and vintage car restoration",
+          "Pre-purchase used car inspection"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Car services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "General Service",
+                "description": "Complete inspection, fluid top-up and professional multipoint check.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1499,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Engine Oil Change",
+                "description": "Premium engine oil and genuine-quality filter replacement.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1799,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Brake Service",
+                "description": "Brake pad, disc and drum inspection with precise servicing.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 2999,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Wheel Alignment",
+                "description": "Advanced alignment and balancing for a smoother, safer ride.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 799,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Battery Service",
+                "description": "Battery health test, terminal cleaning and replacement support.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 499,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Car AC Repair",
+                "description": "AC cooling diagnosis, gas refill and complete air-filter care.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1999,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tyre Replacement",
+                "description": "Tyre inspection, fitting, balancing and puncture repair.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 400,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Denting and Painting",
+                "description": "Panel repair, paint matching and premium finish restoration.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 2499,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diagnostic Scan",
+                "description": "Computerized fault-code scan and expert fault diagnosis.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 699,
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Emergency Repair",
+                "description": "Priority assistance for breakdowns and urgent mechanical issues. Price on request.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Classic Car Care",
+                "description": "Period-sensitive restoration and maintenance for vintage vehicles. Custom quote.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Pre-Purchase Car Inspection",
+                "description": "Detailed mechanical, body and performance assessment before buying a used car.",
+                "provider": {
+                  "@id": "https://mondalautomobiles.com/#business"
+                },
+                "areaServed": {
+                  "@type": "City",
+                  "name": "Kolkata"
+                }
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1499,
+                "priceCurrency": "INR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mondalautomobiles.com/#gopinath-mondal",
+        "name": "Gopinath Mondal",
+        "description": "Founder of Mondal Automobiles (1970).",
+        "image": "https://mondalautomobiles.com/images/gopinath-mondal.jpg",
+        "children": [
+          {
+            "@id": "https://mondalautomobiles.com/#prabir-mondal"
+          },
+          {
+            "@id": "https://mondalautomobiles.com/#arup-mondal"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mondalautomobiles.com/#prabir-mondal",
+        "name": "Prabir Mondal",
+        "jobTitle": "Proprietor",
+        "telephone": "+91-91432-77059",
+        "image": "https://mondalautomobiles.com/images/prabir-mondal.jpg",
+        "worksFor": {
+          "@id": "https://mondalautomobiles.com/#business"
+        },
+        "parent": {
+          "@id": "https://mondalautomobiles.com/#gopinath-mondal"
+        },
+        "sibling": {
+          "@id": "https://mondalautomobiles.com/#arup-mondal"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mondalautomobiles.com/#arup-mondal",
+        "name": "Arup Mondal",
+        "jobTitle": "Proprietor",
+        "telephone": "+91-62903-42589",
+        "image": "https://mondalautomobiles.com/images/arup-mondal.jpg",
+        "worksFor": {
+          "@id": "https://mondalautomobiles.com/#business"
+        },
+        "parent": {
+          "@id": "https://mondalautomobiles.com/#gopinath-mondal"
+        },
+        "sibling": {
+          "@id": "https://mondalautomobiles.com/#prabir-mondal"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mondalautomobiles.com/#website",
+        "url": "https://mondalautomobiles.com/",
+        "name": "Mondal Automobiles",
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@id": "https://mondalautomobiles.com/#business"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://mondalautomobiles.com/#webpage",
+        "url": "https://mondalautomobiles.com/",
+        "name": "Mondal Automobiles | Car Service & Repair in Lansdowne, Kolkata",
+        "isPartOf": {
+          "@id": "https://mondalautomobiles.com/#website"
+        },
+        "about": {
+          "@id": "https://mondalautomobiles.com/#business"
+        },
+        "inLanguage": "en-IN",
+        "dateModified": "2026-12-17"
+      }
+    ]
   }
   </script>
 </head>
