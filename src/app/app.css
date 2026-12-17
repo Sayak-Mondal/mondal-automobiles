@@ -162,20 +162,12 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold); }
 /* ---------- Legacy ---------- */
 .legacy { background: var(--cream); }
 .legacy-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 90px; align-items: center; }
-.legacy-visual { position: relative; padding: 24px 0 120px 24px; }
+.legacy-visual { position: relative; padding: 24px 0 72px 24px; }
 .legacy-visual::before { content: ''; position: absolute; top: 0; left: 0; width: 60%; height: 60%; border: 1.5px solid var(--gold); border-radius: 28px; opacity: .6; }
 .portrait { margin: 0; }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.portrait-founder { position: relative; width: 74%; }
+.portrait-founder { position: relative; width: 86%; }
 .portrait-founder img { border-radius: 28px 28px 28px 110px; box-shadow: var(--shadow); }
-.portrait-owner {
-  position: absolute; right: 0; bottom: 0; width: 44%; padding: 8px; border-radius: 22px;
-  background: #fff; box-shadow: var(--shadow);
-}
-.portrait-owner img { border-radius: 16px; }
-.portrait-owner figcaption { padding: 12px 8px 6px; }
-.portrait-owner strong { display: block; font: 600 17px var(--serif); }
-.portrait-owner small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
 .year-badge {
   position: absolute; top: 24px; right: 6px; width: 132px; height: 132px; border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
@@ -251,20 +243,6 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold); }
 .feature-num { font: italic 500 16px var(--serif); color: var(--gold); }
 .feature-grid h3 { margin: 18px 0 10px; font: 600 21px var(--serif); }
 .feature-grid p { font-size: 14px; line-height: 1.7; color: #a9b8b5; }
-
-/* ---------- Testimonials ---------- */
-.testimonials { background: var(--cream); }
-.testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.testimonial-grid figure {
-  position: relative; margin: 0; padding: 40px 34px 32px; border-radius: var(--radius); background: #fff;
-  box-shadow: 0 20px 40px -30px rgba(12, 23, 25, .45), inset 0 0 0 1px var(--line); transition: transform .3s;
-}
-.testimonial-grid figure:hover { transform: translateY(-4px); }
-.testimonial-grid figure::before { content: '“'; position: absolute; top: 4px; right: 26px; font: 110px/1 var(--serif); color: rgba(201, 161, 90, .25); }
-.stars { font-size: 15px; letter-spacing: 4px; color: var(--gold); }
-.testimonial-grid blockquote { margin: 18px 0 26px; font: 18px/1.65 var(--serif); color: #3c4748; }
-.testimonial-grid figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; }
-.testimonial-grid .avatar { width: 38px; height: 38px; font-size: 13px; }
 
 /* ---------- Contact ---------- */
 .contact { background: linear-gradient(160deg, var(--teal), var(--ink-2)); color: #fff; }
@@ -348,7 +326,6 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
   .legacy-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
   .legacy-visual { max-width: 520px; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonial-grid { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 20px; }
   .section-heading.centered { align-items: center; gap: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -369,12 +346,9 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
   .call-card { padding: 22px; }
   .call-row { flex-wrap: wrap; }
   .call-num { width: 100%; padding-left: 60px; }
-  .legacy-visual { padding: 16px 0 96px 16px; }
-  .portrait-founder { width: 78%; }
-  .portrait-owner { width: 46%; padding: 6px; }
-  .portrait-owner strong { font-size: 15px; }
-  .portrait-owner small { font-size: 11px; }
-  .tribute { left: -12px; bottom: -60px; width: 64%; padding: 14px 16px; }
+  .legacy-visual { padding: 16px 0 72px 16px; }
+  .portrait-founder { width: 88%; }
+        .tribute { left: -12px; bottom: -60px; width: 64%; padding: 14px 16px; }
   .tribute strong { font-size: 17px; }
   .year-badge { top: 12px; right: 0; width: 96px; height: 96px; box-shadow: 0 0 0 6px var(--cream), 0 16px 30px -15px rgba(168, 67, 31, .7); }
   .year-badge strong { font-size: 26px; }
@@ -467,3 +441,16 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
 .contact-card .contact-email { font-size: 15px; overflow-wrap: anywhere; }
 .contact-card > span:last-child { min-width: 0; }
 .footer-contact a { overflow-wrap: anywhere; }
+
+/* ---------- Proprietors ---------- */
+.family { background: #fff; }
+.family-lead { max-width: 640px; margin: -28px auto 48px; font-size: 16px; line-height: 1.75; text-align: center; color: var(--muted); }
+.family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 32px; }
+.person { overflow: hidden; border-radius: 24px; background: var(--cream); box-shadow: var(--shadow); transition: transform .3s; }
+.person:hover { transform: translateY(-6px); }
+.person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.person-body { padding: 22px 24px 26px; text-align: center; }
+.person h3 { font: 600 24px var(--serif); }
+.person p { margin: 6px 0 18px; font-size: 13.5px; color: var(--muted); }
+.person .btn { min-height: 48px; padding: 0 22px; font-size: 14px; }
+@media (max-width: 680px) { .family-grid { grid-template-columns: minmax(0, 360px); } }

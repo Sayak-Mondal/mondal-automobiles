@@ -25,6 +25,7 @@ interface Contact {
   tel: string;
   display: string;
   photo?: string;
+  portrait?: string;
 }
 
 const FOUNDED = 1970;
@@ -75,7 +76,7 @@ export class App {
     },
     {
       q: 'Why choose Mondal Automobiles for your car?',
-      a: `We are a family-run motor garage serving Kolkata since ${FOUNDED}: founded by the late Gopinath Mondal and run today by his son Prabir Mondal. We give honest advice, use quality parts and keep you updated before and during every repair.`,
+      a: `We are a family-run motor garage serving Kolkata since ${FOUNDED}: founded by the late Gopinath Mondal and run today by his sons, Prabir Mondal and Arup Mondal. We give honest advice, use quality parts and keep you updated before and during every repair.`,
     },
     {
       q: 'Do you service classic and vintage cars?',
@@ -105,14 +106,17 @@ export class App {
       tel: '+919143277059',
       display: '+91 91432 77059',
       photo: 'images/prabir-mondal-avatar.jpg',
+      portrait: 'images/prabir-mondal.jpg',
     },
     {
       name: 'Arup Mondal',
       first: 'Arup',
       initials: 'AM',
-      role: 'Brother of Prabir Mondal',
+      role: 'Proprietor · Son of the founder',
       tel: '+916290342589',
       display: '+91 62903 42589',
+      photo: 'images/arup-mondal-avatar.jpg',
+      portrait: 'images/arup-mondal.jpg',
     },
   ];
 
@@ -138,11 +142,6 @@ export class App {
     { title: 'Timely Updates', text: 'Approval and status updates before and during every repair.' },
   ];
 
-  protected readonly testimonials = [
-    { quote: 'They explained every issue clearly and returned my car exactly on time. The workmanship was excellent.', name: 'Rahul K.', initials: 'RK' },
-    { quote: 'A proper family garage. Fair pricing, careful work and real attention to detail.', name: 'Ananya S.', initials: 'AS' },
-    { quote: 'Mondal Automobiles restored my old Ambassador beautifully. They truly understand classic cars.', name: 'Debabrata M.', initials: 'DM' },
-  ];
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;

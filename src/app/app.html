@@ -42,7 +42,7 @@
         <h1>Care for every car.<br><em>Confidence for every road.</em></h1>
         <p class="hero-lead">
           A family-run motor garage on Sarat Bose Road, Kolkata since {{ founded }}. Founded by the late
-          <strong>Gopinath Mondal</strong> and run today by his son <strong>Prabir Mondal</strong>, we bring
+          <strong>Gopinath Mondal</strong> and run today by his sons <strong>Prabir</strong> and <strong>Arup Mondal</strong>, we bring
           honest guidance and dependable workmanship to everyday cars and cherished classics alike.
         </p>
         <div class="hero-actions">
@@ -98,11 +98,6 @@
             <small>Founder · {{ founded }}</small>
           </figcaption>
         </figure>
-        <figure class="portrait portrait-owner">
-          <img src="images/prabir-mondal.jpg" width="720" height="900" loading="lazy"
-            alt="Portrait of Prabir Mondal, proprietor of Mondal Automobiles">
-          <figcaption><strong>Prabir Mondal</strong><small>Proprietor · Today</small></figcaption>
-        </figure>
         <div class="year-badge"><small>Est.</small><strong>{{ founded }}</strong></div>
       </div>
 
@@ -114,7 +109,7 @@
           simple promise: diagnose honestly, repair responsibly and treat every vehicle like your own.
         </p>
         <p>
-          Today his son <strong>Prabir Mondal</strong> runs the business, keeping that promise alive with
+          Today his sons <strong>Prabir Mondal</strong> and <strong>Arup Mondal</strong> run the business together, keeping that promise alive with
           experienced hands and modern diagnostic tools working side by side.
         </p>
         <ol class="timeline">
@@ -128,9 +123,36 @@
           </li>
           <li>
             <span class="tl-year">Today</span>
-            <div><strong>The next generation</strong><p>Prabir Mondal leads the workshop, with his brother Arup Mondal also on call for customers.</p></div>
+            <div><strong>The next generation</strong><p>Gopinath Mondal's sons, Prabir and Arup Mondal, run the workshop together as proprietors.</p></div>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proprietors -->
+  <section class="section family" id="family">
+    <div class="container">
+      <div class="section-heading centered reveal">
+        <div class="section-tag">Meet the proprietors</div>
+        <h2>Two brothers,<br><em>one family promise.</em></h2>
+      </div>
+      <p class="family-lead reveal">
+        The late Gopinath Mondal's sons, Prabir and Arup Mondal, run Mondal Automobiles together today,
+        carrying forward the workshop their father founded in {{ founded }}.
+      </p>
+      <div class="family-grid reveal">
+        @for (c of contacts; track c.tel) {
+          <article class="person">
+            <img [src]="c.portrait" width="720" height="900" loading="lazy"
+              [alt]="'Portrait of ' + c.name + ', proprietor of Mondal Automobiles'">
+            <div class="person-body">
+              <h3>{{ c.name }}</h3>
+              <p>Proprietor · Son of the late Gopinath Mondal</p>
+              <a class="btn btn-primary" [href]="'tel:' + c.tel"><app-icon name="phone" /> {{ c.display }}</a>
+            </div>
+          </article>
+        }
       </div>
     </div>
   </section>
@@ -175,25 +197,6 @@
             <h3>{{ f.title }}</h3>
             <p>{{ f.text }}</p>
           </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="section testimonials">
-    <div class="container">
-      <div class="section-heading centered reveal">
-        <div class="section-tag">Customer stories</div>
-        <h2>Trusted mile after mile.</h2>
-      </div>
-      <div class="testimonial-grid reveal">
-        @for (t of testimonials; track t.name) {
-          <figure>
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>{{ t.quote }}</blockquote>
-            <figcaption><span class="avatar">{{ t.initials }}</span>{{ t.name }}</figcaption>
-          </figure>
         }
       </div>
     </div>
@@ -342,7 +345,7 @@
       </a>
       <p class="footer-about">
         Trusted car service and repair on Sarat Bose Road, Lansdowne, Kolkata since {{ founded }}. Founded by
-        the late Gopinath Mondal, run today by his son Prabir Mondal.
+        the late Gopinath Mondal, run today by his sons Prabir and Arup Mondal.
       </p>
     </div>
     <div class="footer-links">

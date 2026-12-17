@@ -52,6 +52,22 @@ describe('App', () => {
     expect(compiled.textContent).toContain('Lansdowne');
   });
 
+  it('should present both sons as proprietors with their photos, and no reviews', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const people = Array.from(compiled.querySelectorAll('#family .person'));
+    expect(people.map((p) => p.querySelector('h3')?.textContent?.trim())).toEqual(['Prabir Mondal', 'Arup Mondal']);
+    for (const person of people) {
+      expect(person.textContent).toContain('Proprietor');
+      expect(person.textContent).toContain('Gopinath Mondal');
+    }
+    expect(compiled.querySelector('img[src="images/arup-mondal.jpg"]')).toBeTruthy();
+    expect(compiled.querySelector('img[src="images/arup-mondal-avatar.jpg"]')).toBeTruthy();
+    expect(compiled.textContent).not.toContain('Brother of Prabir');
+    expect(compiled.querySelector('.testimonials, blockquote')).toBeNull();
+  });
+
   it('should show the founder and founding year', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
