@@ -123,7 +123,15 @@
           </li>
           <li>
             <span class="tl-year">Today</span>
-            <div><strong>The next generation</strong><p>Gopinath Mondal's sons, Prabir and Arup Mondal, run the workshop together as proprietors.</p></div>
+            <div>
+              <strong>The next generation</strong><p>Gopinath Mondal's sons, Prabir and Arup Mondal, run the workshop together as proprietors.</p>
+              <button type="button" class="tl-photo" aria-haspopup="dialog" (click)="openFamilyPhoto($event)">
+                <img src="images/mondal-family.jpg" srcset="images/mondal-family-480.jpg 480w, images/mondal-family.jpg 848w"
+                  sizes="(max-width: 900px) calc(100vw - 148px), 460px" width="848" height="601" loading="lazy"
+                  alt="The Mondal family together, dressed in traditional Bengali clothes">
+                <span class="tl-photo-hint"><app-icon name="photo" /> The Mondal family</span>
+              </button>
+            </div>
           </li>
         </ol>
       </div>
@@ -153,11 +161,6 @@
             </div>
           </article>
         }
-      </div>
-      <div class="family-photo-cta reveal">
-        <button type="button" class="btn btn-family-photo" aria-haspopup="dialog" (click)="openFamilyPhoto($event)">
-          <app-icon name="photo" /> View family photo
-        </button>
       </div>
     </div>
   </section>
@@ -384,8 +387,8 @@
 @if (familyPhotoOpen()) {
   <div class="photo-dialog" role="dialog" aria-modal="true" aria-label="The Mondal family photo" (click)="closeFamilyPhoto()">
     <figure (click)="$event.stopPropagation()">
-      <img src="images/mondal-family.jpg" srcset="images/mondal-family-800.jpg 800w, images/mondal-family.jpg 980w"
-        sizes="(max-width: 1012px) calc(100vw - 32px), 980px" width="980" height="864"
+      <img src="images/mondal-family.jpg" srcset="images/mondal-family-480.jpg 480w, images/mondal-family.jpg 848w"
+        sizes="(max-width: 880px) calc(100vw - 32px), 848px" width="848" height="601"
         alt="The Mondal family together, dressed in traditional Bengali clothes">
       <figcaption>The Mondal family</figcaption>
     </figure>

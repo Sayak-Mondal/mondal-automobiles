@@ -15,5 +15,8 @@
     <image:image>
       <image:loc>https://mondalautomobiles.com/images/arup-mondal.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://mondalautomobiles.com/images/mondal-family.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
