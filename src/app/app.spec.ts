@@ -68,26 +68,12 @@ describe('App', () => {
     expect(compiled.querySelector('.testimonials, blockquote')).toBeNull();
   });
 
-  it('should name all three sons and show the family photo in the timeline', () => {
+  it('should name all three sons and show no family group photo', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('#family .family-lead')?.textContent).toContain('Prabir, Arup and Bishwanath Mondal');
-    const thumb = page.querySelector<HTMLImageElement>('.timeline .tl-photo img');
-    expect(thumb?.getAttribute('src')).toBe('images/mondal-family.jpg');
-    expect(thumb?.getAttribute('loading')).toBe('lazy');
-    expect(page.querySelector('.photo-dialog')).toBeNull();
-
-    page.querySelector<HTMLButtonElement>('.tl-photo')!.click();
-    fixture.detectChanges();
-    const photo = page.querySelector<HTMLImageElement>('.photo-dialog img');
-    expect(photo?.getAttribute('src')).toBe('images/mondal-family.jpg');
-    expect(photo?.alt).toContain('Mondal family');
-
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    fixture.detectChanges();
-    expect(page.querySelector('.photo-dialog')).toBeNull();
-    expect(document.body.style.overflow).toBe('');
+    expect(page.querySelector('img[src*="mondal-family"], img[srcset*="mondal-family"]')).toBeNull();
   });
 
   it('should send every Book a Service button straight to the booking form', () => {

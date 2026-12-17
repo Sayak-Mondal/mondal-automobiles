@@ -35,7 +35,7 @@ const FOUNDED = 1970;
   imports: [Icon],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  host: { '(window:scroll)': 'onScroll()', '(document:keydown.escape)': 'onEscape()' },
+  host: { '(window:scroll)': 'onScroll()', '(document:keydown.escape)': 'closeMenu()' },
 })
 export class App {
   protected readonly founded = FOUNDED;
@@ -87,10 +87,6 @@ export class App {
   ];
 
   protected readonly menuOpen = signal(false);
-  /** The family photo is only downloaded once someone opens it. */
-  protected readonly familyPhotoOpen = signal(false);
-  private readonly doc = inject(DOCUMENT);
-  private photoTrigger: HTMLElement | null = null;
   protected readonly scrolled = signal(false);
   protected readonly sending = signal(false);
   protected readonly booking = signal<BookingResult | null>(null);
@@ -144,7 +140,7 @@ export class App {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
-    this.addFaqSchema(this.doc);
+    this.addFaqSchema(inject(DOCUMENT));
 
     afterNextRender(() => {
       this.onScroll();
@@ -197,25 +193,6 @@ export class App {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
-  }
-
-  protected onEscape(): void {
-    this.closeMenu();
-    this.closeFamilyPhoto();
-  }
-
-  protected openFamilyPhoto(event: Event): void {
-    this.photoTrigger = event.currentTarget as HTMLElement;
-    this.familyPhotoOpen.set(true);
-    this.doc.body.style.overflow = 'hidden';
-    setTimeout(() => this.doc.querySelector<HTMLElement>('.photo-dialog-close')?.focus());
-  }
-
-  protected closeFamilyPhoto(): void {
-    if (!this.familyPhotoOpen()) return;
-    this.familyPhotoOpen.set(false);
-    this.doc.body.style.overflow = '';
-    this.photoTrigger?.focus();
   }
 
   protected async submitBooking(event: SubmitEvent): Promise<void> {
