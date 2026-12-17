@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mondalautomobiles.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,6 +14,9 @@
     </image:image>
     <image:image>
       <image:loc>https://mondalautomobiles.com/images/arup-mondal.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mondalautomobiles.com/images/mondal-family.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

@@ -68,6 +68,16 @@ describe('App', () => {
     expect(compiled.querySelector('.testimonials, blockquote')).toBeNull();
   });
 
+  it('should name all three sons and show the family photo', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const family = (fixture.nativeElement as HTMLElement).querySelector('#family')!;
+    expect(family.querySelector('.family-lead')?.textContent).toContain('Prabir, Arup and Bishwanath Mondal');
+    const photo = family.querySelector<HTMLImageElement>('.family-photo img');
+    expect(photo?.getAttribute('src')).toBe('images/mondal-family.jpg');
+    expect(photo?.alt).toContain('Mondal family');
+  });
+
   it('should show the founder and founding year', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
