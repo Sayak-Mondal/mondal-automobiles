@@ -35,7 +35,7 @@ const FOUNDED = 1970;
   imports: [Icon],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  host: { '(window:scroll)': 'onScroll()' },
+  host: { '(window:scroll)': 'onScroll()', '(document:keydown.escape)': 'closeMenu()' },
 })
 export class App {
   protected readonly founded = FOUNDED;

@@ -102,11 +102,12 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold); }
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: var(--ink-2); }
 .hero-bg {
+  --hero-img: url('https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1800&q=80');
   position: absolute; inset: 0; z-index: -1;
   background:
     radial-gradient(ellipse at 85% 15%, rgba(201, 161, 90, .25), transparent 55%),
     linear-gradient(100deg, rgba(12, 23, 25, .97) 0%, rgba(12, 23, 25, .9) 38%, rgba(12, 23, 25, .55) 70%, rgba(12, 23, 25, .35)),
-    url('https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1800&q=80') center right / cover no-repeat;
+    var(--hero-img) center right / cover no-repeat;
   animation: heroZoom 18s ease-out both;
 }
 @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.03); } }
@@ -460,3 +461,35 @@ footer { padding: 80px 0 28px; background: #091315; color: #fff; }
 .person .btn { min-height: 40px; padding: 0 16px; gap: 8px; font-size: 13px; }
 @media (max-width: 860px) { .family-grid { grid-template-columns: minmax(0, 420px); } }
 @media (max-width: 680px) { .section.family { padding: 64px 0; } }
+
+/* ---------- Mobile polish ---------- */
+:host { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(201, 161, 90, .25); }
+/* 16px or more stops iPhones zooming into a field when it is tapped. */
+.booking-form input, .booking-form select { font-size: 16px; }
+.nav-links.open { max-height: calc(100vh - 80px); overflow-y: auto; }
+
+/* Touch screens have no hover: keep cards in their normal state when tapped while scrolling. */
+@media (hover: none) {
+  .service-card:hover { transform: none; background: var(--cream); color: inherit; box-shadow: inset 0 0 0 1px var(--line); }
+  .service-card:hover::before { opacity: 0; }
+  .service-card:hover p { color: var(--muted); }
+  .service-card:hover .service-icon { background: #fff; color: var(--copper); }
+  .service-card:hover .service-price strong { color: var(--copper-2); }
+  .feature-grid article:hover, .person:hover, .call-row:hover, a.contact-card:hover, .btn-primary:hover { transform: none; }
+}
+
+@media (max-width: 680px) {
+  .hero-bg { --hero-img: url('https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=900&q=75'); }
+  /* Comfortable tap targets (about 40px or more). */
+  .topbar-phones a { padding: 11px 0; }
+  .footer-links a, .footer-contact a { margin: 0; padding: 10px 0; }
+  .faq-lead a { display: inline-block; padding: 8px 0; }
+  .faq-list summary { padding: 18px 0; }
+  /* Small labels stay readable. */
+  .brand-copy small { font-size: 9.5px; letter-spacing: 2px; }
+  .eyebrow, .section-tag, .call-kicker, .tribute-kicker { font-size: 12px; letter-spacing: 2.5px; }
+  .hero-stats span, .call-meta small, .contact-card small, .person p, .service-price span { font-size: 12px; }
+  .year-badge small { font-size: 10.5px; }
+  .call-bar { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
